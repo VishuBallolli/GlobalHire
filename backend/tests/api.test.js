@@ -79,6 +79,64 @@ test("GET /api/jobs should reject limit greater than 100", async () => {
     assert.equal(response.body.status, "error");
 });
 
+
+// Test 2.4: Sort jobs by title in ascending order
+test("GET /api/jobs should sort jobs by title ascending", async () => {
+    const response = await request(app).get(
+        "/api/jobs?sortBy=title&order=asc"
+    );
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+
+    const titles = response.body.map(job => job.title);
+    const sortedTitles = [...titles].sort((a, b) =>
+        a.localeCompare(b)
+    );
+
+    assert.deepEqual(titles, sortedTitles);
+});
+
+// Test 2.5: Sort jobs by salary in descending order
+test("GET /api/jobs should sort jobs by salary descending", async () => {
+    const response = await request(app).get(
+        "/api/jobs?sortBy=salary&order=desc"
+    );
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+
+    const salaries = response.body
+        .map(job => job.salary)
+        .filter(salary => salary !== null);
+
+    const sortedSalaries = [...salaries].sort((a, b) => b - a);
+
+    assert.deepEqual(salaries, sortedSalaries);
+});
+
+// Test 2.6: Reject an invalid sorting column
+test("GET /api/jobs should reject an invalid sorting column", async () => {
+    const response = await request(app).get(
+        "/api/jobs?sortBy=password&order=asc"
+    );
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.status, "error");
+});
+
+// Test 2.7: Support sorting and pagination together
+test("GET /api/jobs should support sorting with pagination", async () => {
+    const response = await request(app).get(
+        "/api/jobs?sortBy=salary&order=desc&page=1&limit=3"
+    );
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+    assert.ok(response.body.length <= 3);
+});
+
+
 // Test 3: Get a job using a valid ID
 test("GET /api/jobs/:id should return a job", async () => {
     const response = await request(app).get("/api/jobs/1");

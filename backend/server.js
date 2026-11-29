@@ -163,11 +163,29 @@ app.get("/", function(req, res) {
     res.send("Welcome to GlobalHire Backend!");
 });
 
+
 app.get("/api/jobs", async function(req, res, next) {
     try {
-        const { page, limit } = req.query;
+        const { page, limit, sortBy, order } = req.query;
 
-        let sql = "SELECT id, title, country, salary FROM jobs ORDER BY id";
+        const allowedSortColumns = ["id", "title", "salary", "country"];
+
+        const sortColumn = sortBy ?? "id";
+        const sortOrder = (order ?? "asc").toLowerCase();
+
+        if (
+            typeof sortColumn !== "string" ||
+            !allowedSortColumns.includes(sortColumn) ||
+            typeof sortOrder !== "string" ||
+            !["asc", "desc"].includes(sortOrder)
+        ) {
+            return res.status(400).json({
+                status: "error",
+                message: "Invalid sorting column or order"
+            });
+        }
+
+        let sql = `SELECT id, title, country, salary FROM jobs ORDER BY ${sortColumn} ${sortOrder.toUpperCase()}`;
         let params = [];
 
         if (page !== undefined || limit !== undefined) {
@@ -200,6 +218,7 @@ app.get("/api/jobs", async function(req, res, next) {
         next(error);
     }
 });
+
 
 app.get("/api/jobs/recommendations", authenticateToken, async (req, res) => {
     const userId = req.user.id;

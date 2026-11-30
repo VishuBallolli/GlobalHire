@@ -164,9 +164,10 @@ app.get("/", function(req, res) {
 });
 
 
+
 app.get("/api/jobs", async function(req, res, next) {
     try {
-        const { page, limit, sortBy, order } = req.query;
+        const { page, limit, sortBy, order, country, title, minSalary, maxSalary } = req.query;
 
         const allowedSortColumns = ["id", "title", "salary", "country"];
 
@@ -185,9 +186,78 @@ app.get("/api/jobs", async function(req, res, next) {
             });
         }
 
-        let sql = `SELECT id, title, country, salary FROM jobs ORDER BY ${sortColumn} ${sortOrder.toUpperCase()}`;
+        let sql = "SELECT id, title, country, salary FROM jobs WHERE 1=1";
         let params = [];
 
+        // Filter by country
+        if (country !== undefined) {
+            if (typeof country !== "string" || !country.trim()) {
+                return res.status(400).json({
+                    status: "error",
+                    message: "Country must be a non-empty string"
+                });
+            }
+
+            sql += " AND country = ?";
+            params.push(country.trim());
+        }
+
+        // Filter by job title
+        if (title !== undefined) {
+            if (typeof title !== "string" || !title.trim()) {
+                return res.status(400).json({
+                    status: "error",
+                    message: "Title must be a non-empty string"
+                });
+            }
+
+            sql += " AND title LIKE ?";
+            params.push(`%${title.trim()}%`);
+        }
+
+        // Filter by minimum salary
+        if (minSalary !== undefined) {
+            const minimum = Number(minSalary);
+
+            if (!Number.isFinite(minimum) || minimum < 0) {
+                return res.status(400).json({
+                    status: "error",
+                    message: "minSalary must be a non-negative number"
+                });
+            }
+
+            sql += " AND salary >= ?";
+            params.push(minimum);
+        }
+
+        // Filter by maximum salary
+        if (maxSalary !== undefined) {
+            const maximum = Number(maxSalary);
+
+            if (!Number.isFinite(maximum) || maximum < 0) {
+                return res.status(400).json({
+                    status: "error",
+                    message: "maxSalary must be a non-negative number"
+                });
+            }
+
+            sql += " AND salary <= ?";
+            params.push(maximum);
+        }
+
+        if (minSalary !== undefined && maxSalary !== undefined) {
+            if (Number(minSalary) > Number(maxSalary)) {
+                return res.status(400).json({
+                    status: "error",
+                    message: "minSalary cannot be greater than maxSalary"
+                });
+            }
+        }
+
+        // Add sorting
+        sql += ` ORDER BY ${sortColumn} ${sortOrder.toUpperCase()}`;
+
+        // Add pagination
         if (page !== undefined || limit !== undefined) {
             const currentPage = Number(page ?? 1);
             const pageLimit = Number(limit ?? 10);
@@ -208,7 +278,7 @@ app.get("/api/jobs", async function(req, res, next) {
             const offset = (currentPage - 1) * pageLimit;
 
             sql += " LIMIT ? OFFSET ?";
-            params = [pageLimit, offset];
+            params.push(pageLimit, offset);
         }
 
         const [rows] = await pool.query(sql, params);
@@ -218,6 +288,7 @@ app.get("/api/jobs", async function(req, res, next) {
         next(error);
     }
 });
+
 
 
 app.get("/api/jobs/recommendations", authenticateToken, async (req, res) => {

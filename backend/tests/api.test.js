@@ -137,6 +137,74 @@ test("GET /api/jobs should support sorting with pagination", async () => {
 });
 
 
+// Day 53 - Test 2.8: Filter jobs by country
+test("GET /api/jobs should filter jobs by country", async () => {
+    const response = await request(app).get("/api/jobs?country=India");
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+
+    for (const job of response.body) {
+        assert.equal(job.country, "India");
+    }
+});
+
+// Day 53 - Test 2.9: Filter jobs by title
+test("GET /api/jobs should filter jobs by title", async () => {
+    const response = await request(app).get("/api/jobs?title=Developer");
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+
+    for (const job of response.body) {
+        assert.ok(job.title.toLowerCase().includes("developer"));
+    }
+});
+
+// Day 53 - Test 2.10: Filter jobs by minimum salary
+test("GET /api/jobs should filter by minimum salary", async () => {
+    const response = await request(app).get("/api/jobs?minSalary=30000");
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+
+    for (const job of response.body) {
+        assert.ok(Number(job.salary) >= 30000);
+    }
+});
+
+// Day 53 - Test 2.11: Reject negative minimum salary
+test("GET /api/jobs should reject negative minimum salary", async () => {
+    const response = await request(app).get("/api/jobs?minSalary=-1000");
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.status, "error");
+});
+
+// Day 53 - Test 2.12: Combine filtering, sorting and pagination
+test("GET /api/jobs should combine filtering, sorting and pagination", async () => {
+    const response = await request(app).get(
+        "/api/jobs?country=India&sortBy=salary&order=desc&page=1&limit=5"
+    );
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+    assert.ok(response.body.length <= 5);
+
+    for (const job of response.body) {
+        assert.equal(job.country, "India");
+    }
+
+    const salaries = response.body
+        .map(job => Number(job.salary))
+        .filter(salary => !Number.isNaN(salary));
+
+    const sortedSalaries = [...salaries].sort((a, b) => b - a);
+
+    assert.deepEqual(salaries, sortedSalaries);
+});
+
+
 // Test 3: Get a job using a valid ID
 test("GET /api/jobs/:id should return a job", async () => {
     const response = await request(app).get("/api/jobs/1");

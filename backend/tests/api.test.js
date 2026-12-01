@@ -243,6 +243,30 @@ test("GET /api/search should return all jobs", async () => {
     assert.ok(Array.isArray(response.body));
 });
 
+// Day 54: Search jobs by title
+test("GET /api/search should search jobs by title", async () => {
+    const [jobs] = await pool.execute(
+        "SELECT title FROM jobs WHERE title IS NOT NULL LIMIT 1"
+    );
+
+    assert.ok(jobs.length > 0);
+
+    const title = jobs[0].title;
+
+    const response = await request(app).get(
+        `/api/search?title=${encodeURIComponent(title)}`
+    );
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+
+    for (const job of response.body) {
+        assert.ok(
+            job.title.toLowerCase().includes(title.toLowerCase())
+        );
+    }
+});
+
 // Test: Reject a non-string title search parameter
 test("GET /api/search should reject an invalid title parameter", async () => {
     const response = await request(app)

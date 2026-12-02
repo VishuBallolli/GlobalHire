@@ -267,6 +267,63 @@ test("GET /api/search should search jobs by title", async () => {
     }
 });
 
+
+// Day 54: Search jobs by country
+test("GET /api/search should search jobs by country", async () => {
+    const [jobs] = await pool.execute(
+        "SELECT country FROM jobs WHERE country IS NOT NULL LIMIT 1"
+    );
+
+    assert.ok(jobs.length > 0);
+
+    const country = jobs[0].country;
+
+    const response = await request(app).get(
+        `/api/search?country=${encodeURIComponent(country)}`
+    );
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+
+    for (const job of response.body) {
+        assert.ok(
+            job.country.toLowerCase().includes(country.toLowerCase())
+        );
+    }
+});
+
+// Day 54: Search jobs by title and country
+test("GET /api/search should search jobs by title and country", async () => {
+    const [jobs] = await pool.execute(
+        "SELECT title, country FROM jobs WHERE title IS NOT NULL AND country IS NOT NULL LIMIT 1"
+    );
+
+    assert.ok(jobs.length > 0);
+
+    const { title, country } = jobs[0];
+
+    const response = await request(app).get(
+        `/api/search?title=${encodeURIComponent(title)}&country=${encodeURIComponent(country)}`
+    );
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+
+    for (const job of response.body) {
+        assert.ok(job.title.toLowerCase().includes(title.toLowerCase()));
+        assert.ok(job.country.toLowerCase().includes(country.toLowerCase()));
+    }
+});
+
+// Day 54: Handle empty search values
+test("GET /api/search should return all jobs for empty search values", async () => {
+    const response = await request(app)
+        .get("/api/search?title=&country=");
+
+    assert.equal(response.status, 200);
+    assert.ok(Array.isArray(response.body));
+});
+
 // Test: Reject a non-string title search parameter
 test("GET /api/search should reject an invalid title parameter", async () => {
     const response = await request(app)

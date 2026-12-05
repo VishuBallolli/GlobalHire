@@ -4,9 +4,17 @@ const pool = require("./db");
 const path = require("path");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const swaggerUi = require("swagger-ui-express");
+const swaggerJsdoc = require("swagger-jsdoc");
 
 const app = express();
 app.use(express.json({ strict: false }));
+const swaggerSpec = require("./swagger");
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.get("/api-docs.json", (req, res) => {
+    res.json(swaggerSpec);
+});
 
 app.use(express.static(path.join(__dirname, "../frontend")));
 
@@ -123,6 +131,52 @@ function validateJobId(id) {
 }
 
 
+/**
+ * @swagger
+ * /api/auth/me:
+ *   get:
+ *     summary: Get authenticated user profile
+ *     description: Returns the profile of the currently authenticated user.
+ *     tags:
+ *       - Authentication
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Authentication verified successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 message:
+ *                   type: string
+ *                   example: Authentication verified
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: integer
+ *                       example: 1
+ *                     name:
+ *                       type: string
+ *                       example: Vishwanath
+ *                     email:
+ *                       type: string
+ *                       format: email
+ *                       example: user@example.com
+ *       401:
+ *         description: Missing, invalid, or expired authentication token
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Authentication configuration failure or unable to load user profile
+ */
+
+
 app.get("/api/auth/me", authenticateToken, async (req, res) => {
     try {
         const [users] = await pool.execute(
@@ -163,6 +217,81 @@ app.get("/", function(req, res) {
     res.send("Welcome to GlobalHire Backend!");
 });
 
+
+/**
+ * @swagger
+ * /api/jobs:
+ *   get:
+ *     summary: Get all jobs
+ *     description: Retrieve jobs with pagination, sorting, and filtering.
+ *     tags:
+ *       - Jobs
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *         description: Page number
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *         description: Number of jobs per page (maximum 100)
+ *       - in: query
+ *         name: sortBy
+ *         schema:
+ *           type: string
+ *           enum: [id, title, salary, country]
+ *         description: Column used for sorting
+ *       - in: query
+ *         name: order
+ *         schema:
+ *           type: string
+ *           enum: [asc, desc]
+ *         description: Sorting order
+ *       - in: query
+ *         name: country
+ *         schema:
+ *           type: string
+ *         description: Filter jobs by country
+ *       - in: query
+ *         name: title
+ *         schema:
+ *           type: string
+ *         description: Search jobs by title
+ *       - in: query
+ *         name: minSalary
+ *         schema:
+ *           type: number
+ *         description: Minimum salary
+ *       - in: query
+ *         name: maxSalary
+ *         schema:
+ *           type: number
+ *         description: Maximum salary
+ *     responses:
+ *       200:
+ *         description: Jobs retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id:
+ *                     type: integer
+ *                   title:
+ *                     type: string
+ *                   country:
+ *                     type: string
+ *                   salary:
+ *                     type: number
+ *       400:
+ *         description: Invalid query parameters
+ *       500:
+ *         description: Internal server error
+ */
 
 
 app.get("/api/jobs", async function(req, res, next) {
@@ -290,6 +419,31 @@ app.get("/api/jobs", async function(req, res, next) {
 });
 
 
+/**
+ * @swagger
+ * /api/jobs/recommendations:
+ *   get:
+ *     summary: Get personalized job recommendations
+ *     description: Retrieves job matches for the authenticated candidate from the Python recommendation service.
+ *     tags:
+ *       - Jobs
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Job recommendations retrieved successfully
+ *       401:
+ *         description: Authentication token missing or invalid
+ *       404:
+ *         description: Candidate profile not found
+ *       500:
+ *         description: Recommendation service is not configured
+ *       502:
+ *         description: Recommendation service unavailable
+ *       504:
+ *         description: Recommendation service timed out
+ */
+
 
 app.get("/api/jobs/recommendations", authenticateToken, async (req, res) => {
     const userId = req.user.id;
@@ -345,6 +499,48 @@ app.get("/api/jobs/recommendations", authenticateToken, async (req, res) => {
 });
 
 
+/**
+ * @swagger
+ * /api/jobs/{id}:
+ *   get:
+ *     summary: Get a job by ID
+ *     description: Retrieves details of a specific job using its ID.
+ *     tags:
+ *       - Jobs
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *         description: Job ID
+ *     responses:
+ *       200:
+ *         description: Job retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: integer
+ *                 title:
+ *                   type: string
+ *                 country:
+ *                   type: string
+ *                 salary:
+ *                   type: number
+ *                   nullable: true
+ *       400:
+ *         description: Invalid job ID
+ *       404:
+ *         description: Job not found
+ *       500:
+ *         description: Internal server error
+ */
+
+
 app.get("/api/jobs/:id", async (req, res, next) => {
     try {
         const validationError = validateJobId(req.params.id);
@@ -376,6 +572,54 @@ app.get("/api/jobs/:id", async (req, res, next) => {
 });
 
 
+
+/**
+ * @swagger
+ * /api/search:
+ *   get:
+ *     summary: Search jobs
+ *     description: Search jobs by optional title and country. Both filters can be used together.
+ *     tags:
+ *       - Jobs
+ *     parameters:
+ *       - in: query
+ *         name: title
+ *         required: false
+ *         schema:
+ *           type: string
+ *         description: Search by job title
+ *         example: Backend Developer
+ *       - in: query
+ *         name: country
+ *         required: false
+ *         schema:
+ *           type: string
+ *         description: Search by country
+ *         example: India
+ *     responses:
+ *       200:
+ *         description: Matching jobs retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id:
+ *                     type: integer
+ *                   title:
+ *                     type: string
+ *                   country:
+ *                     type: string
+ *                   salary:
+ *                     type: number
+ *                     nullable: true
+ *       400:
+ *         description: Title and country must be strings
+ *       500:
+ *         description: Internal server error
+ */
 
 
 app.get("/api/search", async (req, res, next) => {
@@ -425,6 +669,30 @@ app.get("/api/search", async (req, res, next) => {
 });
 
 
+/**
+ * @swagger
+ * /api/health:
+ *   get:
+ *     summary: Check GlobalHire API health
+ *     description: Checks whether the GlobalHire backend is running.
+ *     tags:
+ *       - Health
+ *     responses:
+ *       200:
+ *         description: API is running successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 message:
+ *                   type: string
+ *                   example: GlobalHire API is running
+ */
+
 
 app.get("/api/health", function(req, res) {
     res.json({
@@ -432,6 +700,53 @@ app.get("/api/health", function(req, res) {
         message: "GlobalHire API is running"
     });
 });
+
+
+/**
+ * @swagger
+ * /api/auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     description: Creates a new user account with a securely hashed password.
+ *     tags:
+ *       - Authentication
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - password
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 minLength: 2
+ *                 maxLength: 100
+ *                 example: Vishwanath
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 maxLength: 255
+ *                 example: user@example.com
+ *               password:
+ *                 type: string
+ *                 format: password
+ *                 minLength: 8
+ *                 maxLength: 72
+ *                 example: StrongPass123
+ *     responses:
+ *       201:
+ *         description: Registration successful
+ *       400:
+ *         description: Invalid request body or input data
+ *       409:
+ *         description: An account with this email already exists
+ *       500:
+ *         description: Internal server error
+ */
 
 
 app.post("/api/auth/register", async (req, res, next) => {
@@ -523,6 +838,82 @@ app.post("/api/auth/register", async (req, res, next) => {
         next(error);
     }
 });
+
+
+/**
+ * @swagger
+ * /api/auth/login:
+ *   post:
+ *     summary: Login to GlobalHire
+ *     description: Authenticates a user and returns a JWT access token.
+ *     tags:
+ *       - Authentication
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 maxLength: 255
+ *                 example: user@example.com
+ *               password:
+ *                 type: string
+ *                 minLength: 1
+ *                 maxLength: 72
+ *                 example: yourPassword123
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 message:
+ *                   type: string
+ *                   example: Login successful
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     token:
+ *                       type: string
+ *                       description: JWT access token
+ *                     tokenType:
+ *                       type: string
+ *                       example: Bearer
+ *                     expiresIn:
+ *                       type: integer
+ *                       example: 3600
+ *                     user:
+ *                       type: object
+ *                       properties:
+ *                         id:
+ *                           type: integer
+ *                           example: 1
+ *                         name:
+ *                           type: string
+ *                           example: Vishwanath
+ *                         email:
+ *                           type: string
+ *                           format: email
+ *                           example: user@example.com
+ *       400:
+ *         description: Invalid request body, email, or password
+ *       401:
+ *         description: Invalid email or password
+ *       500:
+ *         description: Authentication is not configured
+ */
 
 
 app.post("/api/auth/login", async (req, res, next) => {
@@ -627,6 +1018,51 @@ app.post("/api/auth/login", async (req, res, next) => {
 });
 
 
+/**
+ * @swagger
+ * /api/jobs:
+ *   post:
+ *     summary: Create a new job
+ *     description: Creates a job. Requires an authenticated admin user.
+ *     tags:
+ *       - Jobs
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - title
+ *               - country
+ *             properties:
+ *               title:
+ *                 type: string
+ *                 example: Backend Developer
+ *               country:
+ *                 type: string
+ *                 example: India
+ *               salary:
+ *                 type: number
+ *                 nullable: true
+ *                 minimum: 0
+ *                 example: 65000
+ *     responses:
+ *       201:
+ *         description: Job created successfully
+ *       400:
+ *         description: Invalid request body, title, country, or salary
+ *       401:
+ *         description: Authentication token missing or invalid
+ *       403:
+ *         description: Admin access required
+ *       500:
+ *         description: Internal server error
+ */
+
+
 app.post("/api/jobs", authenticateToken, authorizeAdmin, async (req, res, next) => {    try {
         // Ensure the request body is a JSON object.
         if (
@@ -698,6 +1134,62 @@ app.post("/api/jobs", authenticateToken, authorizeAdmin, async (req, res, next) 
         next(error);
     }
 });
+
+
+/**
+ * @swagger
+ * /api/jobs/{id}:
+ *   put:
+ *     summary: Update an existing job
+ *     description: Updates a job. Requires an authenticated admin user.
+ *     tags:
+ *       - Jobs
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *         description: Job ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - title
+ *               - country
+ *             properties:
+ *               title:
+ *                 type: string
+ *                 example: Backend Developer
+ *               country:
+ *                 type: string
+ *                 example: India
+ *               salary:
+ *                 type: number
+ *                 nullable: true
+ *                 minimum: 0
+ *                 example: 65000
+ *     responses:
+ *       200:
+ *         description: Job updated successfully
+ *       400:
+ *         description: Invalid job ID or request data
+ *       401:
+ *         description: Authentication token missing or invalid
+ *       403:
+ *         description: Admin access required
+ *       404:
+ *         description: Job not found
+ *       500:
+ *         description: Internal server error
+ */
+
 
 app.put("/api/jobs/:id", authenticateToken, authorizeAdmin, async (req, res, next) => {    try {
         const validationError = validateJobId(req.params.id);
@@ -790,6 +1282,42 @@ app.put("/api/jobs/:id", authenticateToken, authorizeAdmin, async (req, res, nex
         next(error);
     }
 });
+
+
+/**
+ * @swagger
+ * /api/jobs/{id}:
+ *   delete:
+ *     summary: Delete a job
+ *     description: Deletes an existing job. Requires an authenticated admin user.
+ *     tags:
+ *       - Jobs
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *         description: Job ID
+ *     responses:
+ *       200:
+ *         description: Job deleted successfully
+ *       400:
+ *         description: Invalid job ID
+ *       401:
+ *         description: Authentication token missing or invalid
+ *       403:
+ *         description: Admin access required
+ *       404:
+ *         description: Job not found
+ *       500:
+ *         description: Internal server error
+ */
+
+
 
 app.delete("/api/jobs/:id", authenticateToken, authorizeAdmin, async (req, res, next) => {    try {
         const validationError = validateJobId(req.params.id);

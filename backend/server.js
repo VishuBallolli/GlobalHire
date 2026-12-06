@@ -16,6 +16,7 @@ app.get("/api-docs.json", (req, res) => {
     res.json(swaggerSpec);
 });
 
+
 app.use(express.static(path.join(__dirname, "../frontend")));
 
 const PORT = 3000;
@@ -281,18 +282,21 @@ app.get("/", function(req, res) {
  *                 properties:
  *                   id:
  *                     type: integer
+ *                     example: 1
  *                   title:
  *                     type: string
+ *                     example: Backend Developer
  *                   country:
  *                     type: string
+ *                     example: India
  *                   salary:
  *                     type: number
+ *                     example: 50000
  *       400:
  *         description: Invalid query parameters
  *       500:
  *         description: Internal server error
  */
-
 
 app.get("/api/jobs", async function(req, res, next) {
     try {
@@ -419,6 +423,7 @@ app.get("/api/jobs", async function(req, res, next) {
 });
 
 
+
 /**
  * @swagger
  * /api/jobs/recommendations:
@@ -443,6 +448,7 @@ app.get("/api/jobs", async function(req, res, next) {
  *       504:
  *         description: Recommendation service timed out
  */
+
 
 
 app.get("/api/jobs/recommendations", authenticateToken, async (req, res) => {

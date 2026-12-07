@@ -423,6 +423,133 @@ app.get("/api/jobs", async function(req, res, next) {
 });
 
 
+/**
+ * Save a job for the authenticated user
+ */
+app.post("/api/jobs/:id/save", authenticateToken, async (req, res) => {
+    try {
+        const userId = req.user.id;
+        const jobId = Number(req.params.id);
+
+        if (!Number.isInteger(jobId) || jobId <= 0) {
+            return res.status(400).json({
+                status: "error",
+                message: "Invalid job ID"
+            });
+        }
+
+        const [jobs] = await pool.query(
+            "SELECT id FROM jobs WHERE id = ?",
+            [jobId]
+        );
+
+        if (jobs.length === 0) {
+            return res.status(404).json({
+                status: "error",
+                message: "Job not found"
+            });
+        }
+
+        await pool.query(
+            "INSERT INTO saved_jobs (user_id, job_id) VALUES (?, ?)",
+            [userId, jobId]
+        );
+
+        return res.status(201).json({
+            status: "success",
+            message: "Job saved successfully"
+        });
+    } catch (error) {
+        if (error.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({
+                status: "error",
+                message: "Job already saved"
+            });
+        }
+
+        console.error("Save job error:", error);
+
+        return res.status(500).json({
+            status: "error",
+            message: "Failed to save job"
+        });
+    }
+});
+
+
+/**
+ * Get saved jobs for the authenticated user
+ */
+app.get("/api/jobs/saved", authenticateToken, async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        const [savedJobs] = await pool.query(
+            `SELECT jobs.id, jobs.title, jobs.country, jobs.salary,
+                    saved_jobs.created_at AS saved_at
+             FROM saved_jobs
+             INNER JOIN jobs ON saved_jobs.job_id = jobs.id
+             WHERE saved_jobs.user_id = ?
+             ORDER BY saved_jobs.created_at DESC`,
+            [userId]
+        );
+
+        return res.status(200).json({
+            status: "success",
+            data: savedJobs
+        });
+    } catch (error) {
+        console.error("Get saved jobs error:", error);
+
+        return res.status(500).json({
+            status: "error",
+            message: "Failed to retrieve saved jobs"
+        });
+    }
+});
+
+
+/**
+ * Remove a saved job
+ */
+app.delete("/api/jobs/:id/save", authenticateToken, async (req, res) => {
+    try {
+        const userId = req.user.id;
+        const jobId = Number(req.params.id);
+
+        if (!Number.isInteger(jobId) || jobId <= 0) {
+            return res.status(400).json({
+                status: "error",
+                message: "Invalid job ID"
+            });
+        }
+
+        const [result] = await pool.query(
+            "DELETE FROM saved_jobs WHERE user_id = ? AND job_id = ?",
+            [userId, jobId]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                status: "error",
+                message: "Saved job not found"
+            });
+        }
+
+        return res.status(200).json({
+            status: "success",
+            message: "Saved job removed successfully"
+        });
+    } catch (error) {
+        console.error("Remove saved job error:", error);
+
+        return res.status(500).json({
+            status: "error",
+            message: "Failed to remove saved job"
+        });
+    }
+});
+
 
 /**
  * @swagger

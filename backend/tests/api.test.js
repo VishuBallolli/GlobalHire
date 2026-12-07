@@ -693,9 +693,205 @@ test("DELETE /api/jobs/:id should allow admin users", async () => {
     }
 });
 
+
+
+// Day 57 - Job Bookmark API Tests
+
+let bookmarkJobId;
+
+let secondTestUserId;
+
+// Test 24: Reject saving a job without authentication
+test("POST /api/jobs/:id/save should require authentication", async () => {
+    const response = await request(app)
+        .post("/api/jobs/1/save");
+
+    assert.equal(response.status, 401);
+});
+
+// Test 25: Reject an invalid job ID
+test("POST /api/jobs/:id/save should reject invalid IDs", async () => {
+    const response = await request(app)
+        .post("/api/jobs/abc/save")
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 400);
+});
+
+// Test 26: Reject saving a job that does not exist
+test("POST /api/jobs/:id/save should return 404 for missing jobs", async () => {
+    const response = await request(app)
+        .post("/api/jobs/999999999/save")
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 404);
+});
+
+// Test 27: Save an existing job
+test("POST /api/jobs/:id/save should save a job", async () => {
+    const [jobs] = await pool.execute(
+        "SELECT id FROM jobs ORDER BY id LIMIT 1"
+    );
+
+    assert.ok(jobs.length > 0, "A test job must exist");
+
+    bookmarkJobId = jobs[0].id;
+
+    // Ensure this test starts without an existing bookmark.
+    await pool.execute(
+        "DELETE FROM saved_jobs WHERE user_id = ? AND job_id = ?",
+        [testUserId, bookmarkJobId]
+    );
+
+    const response = await request(app)
+        .post(`/api/jobs/${bookmarkJobId}/save`)
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 201);
+    assert.equal(response.body.status, "success");
+});
+
+// Test 28: Reject duplicate bookmarks
+test("POST /api/jobs/:id/save should reject duplicate saves", async () => {
+    const response = await request(app)
+        .post(`/api/jobs/${bookmarkJobId}/save`)
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 409);
+});
+
+// Test 29: Retrieve saved jobs
+test("GET /api/jobs/saved should return the user's saved jobs", async () => {
+    const response = await request(app)
+        .get("/api/jobs/saved")
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.status, "success");
+    assert.ok(Array.isArray(response.body.data));
+
+    assert.ok(
+        response.body.data.some(job => job.id === bookmarkJobId)
+    );
+});
+
+// Test 30: Reject retrieving saved jobs without authentication
+test("GET /api/jobs/saved should require authentication", async () => {
+    const response = await request(app)
+        .get("/api/jobs/saved");
+
+    assert.equal(response.status, 401);
+});
+
+// Test 31: Reject removing bookmarks without authentication
+test("DELETE /api/jobs/:id/save should require authentication", async () => {
+    const response = await request(app)
+        .delete(`/api/jobs/${bookmarkJobId}/save`);
+
+    assert.equal(response.status, 401);
+});
+
+
+// Test 32: Verify users cannot access or remove another user's bookmarks
+test("Users should not access or remove another user's bookmarks", async () => {
+    const secondUser = {
+        name: "GlobalHire Second Tester",
+        email: `globalhire.second.${Date.now()}@example.com`,
+        password: "SecondTestPassword123"
+    };
+
+    // Register second user
+    const registerResponse = await request(app)
+        .post("/api/auth/register")
+        .send(secondUser);
+
+    assert.equal(registerResponse.status, 201);
+
+    secondTestUserId = registerResponse.body.data.id;
+
+    // Log in as second user
+    const loginResponse = await request(app)
+        .post("/api/auth/login")
+        .send({
+            email: secondUser.email,
+            password: secondUser.password
+        });
+
+    assert.equal(loginResponse.status, 200);
+
+    const secondUserToken = loginResponse.body.data.token;
+
+    // Second user should not see first user's bookmark
+    const savedResponse = await request(app)
+        .get("/api/jobs/saved")
+        .set("Authorization", `Bearer ${secondUserToken}`);
+
+    assert.equal(savedResponse.status, 200);
+    assert.equal(savedResponse.body.data.length, 0);
+
+    // Second user should not be able to remove first user's bookmark
+    const deleteResponse = await request(app)
+        .delete(`/api/jobs/${bookmarkJobId}/save`)
+        .set("Authorization", `Bearer ${secondUserToken}`);
+
+    assert.equal(deleteResponse.status, 404);
+
+    // Confirm first user's bookmark still exists
+    const ownerResponse = await request(app)
+        .get("/api/jobs/saved")
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.ok(
+        ownerResponse.body.data.some(job => job.id === bookmarkJobId)
+    );
+});
+
+
+// Test 32: Remove a saved job
+test("DELETE /api/jobs/:id/save should remove a bookmark", async () => {
+    const response = await request(app)
+        .delete(`/api/jobs/${bookmarkJobId}/save`)
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.status, "success");
+});
+
+// Test 33: Reject removing a bookmark that does not exist
+test("DELETE /api/jobs/:id/save should return 404 for missing bookmarks", async () => {
+    const response = await request(app)
+        .delete(`/api/jobs/${bookmarkJobId}/save`)
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 404);
+});
+
+
 // Clean up temporary test data and close database pool
 after(async () => {
     try {
+        // Clean up bookmarks created by the tests
+       // Clean up first user's bookmarks
+if (testUserId) {
+    await pool.execute(
+        "DELETE FROM saved_jobs WHERE user_id = ?",
+        [testUserId]
+    );
+}
+
+// Clean up second test user and their bookmarks
+if (secondTestUserId) {
+    await pool.execute(
+        "DELETE FROM saved_jobs WHERE user_id = ?",
+        [secondTestUserId]
+    );
+
+    await pool.execute(
+        "DELETE FROM users WHERE id = ?",
+        [secondTestUserId]
+    );
+}
+
         if (testJobId) {
             await pool.execute(
                 "DELETE FROM jobs WHERE id = ?",

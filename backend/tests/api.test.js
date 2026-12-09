@@ -53,6 +53,11 @@ test("GET /api/jobs should return a list of jobs", async () => {
 
     assert.equal(response.status, 200);
     assert.ok(Array.isArray(response.body));
+
+    if (response.body.length > 0) {
+        assert.equal(typeof response.body[0].is_saved, "boolean");
+        assert.equal(response.body[0].is_saved, false);
+    }
 });
 // Test 2.1: Get jobs with pagination
 test("GET /api/jobs should support pagination", async () => {
@@ -749,6 +754,39 @@ test("POST /api/jobs/:id/save should save a job", async () => {
 
     assert.equal(response.status, 201);
     assert.equal(response.body.status, "success");
+});
+
+// Test 27.1: Saved job should have is_saved true
+test("GET /api/jobs should mark bookmarked jobs as saved", async () => {
+    const response = await request(app)
+        .get("/api/jobs")
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 200);
+
+    const savedJob = response.body.find(
+        (job) => job.id === bookmarkJobId
+    );
+
+    assert.ok(savedJob, "Bookmarked job should appear in job list");
+    assert.equal(savedJob.is_saved, true);
+});
+
+// Test 27.2: Unsaved jobs should remain false
+test("GET /api/jobs should mark other jobs as not saved", async () => {
+    const response = await request(app)
+        .get("/api/jobs")
+        .set("Authorization", `Bearer ${authToken}`);
+
+    assert.equal(response.status, 200);
+
+    const otherJobs = response.body.filter(
+        (job) => job.id !== bookmarkJobId
+    );
+
+    for (const job of otherJobs) {
+        assert.equal(job.is_saved, false);
+    }
 });
 
 // Test 28: Reject duplicate bookmarks

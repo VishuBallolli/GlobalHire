@@ -104,6 +104,21 @@ async function authenticateToken(req, res, next) {
     }
 }
 
+
+function optionalAuthenticateToken(req, res, next) {
+    const authHeader = req.headers.authorization;
+
+    // Allow guests to browse jobs without a token
+    if (!authHeader) {
+        req.user = null;
+        return next();
+    }
+
+    // If a token exists, validate it normally
+    return authenticateToken(req, res, next);
+}
+
+
 function authorizeAdmin(req, res, next) {
     if (req.user.role !== "admin") {
         return res.status(403).json({
@@ -298,7 +313,8 @@ app.get("/", function(req, res) {
  *         description: Internal server error
  */
 
-app.get("/api/jobs", async function(req, res, next) {
+
+app.get("/api/jobs", optionalAuthenticateToken, async function(req, res, next) {
     try {
         const { page, limit, sortBy, order, country, title, minSalary, maxSalary } = req.query;
 
@@ -319,10 +335,24 @@ app.get("/api/jobs", async function(req, res, next) {
             });
         }
 
-        let sql = "SELECT id, title, country, salary FROM jobs WHERE 1=1";
-        let params = [];
+     let sql = `
+    SELECT
+        jobs.id,
+        jobs.title,
+        jobs.country,
+        jobs.salary,
+        EXISTS (
+            SELECT 1
+            FROM saved_jobs
+            WHERE saved_jobs.job_id = jobs.id
+            AND saved_jobs.user_id = ?
+        ) AS is_saved
+    FROM jobs
+    WHERE 1=1
+`;
 
-        // Filter by country
+let params = [req.user ? req.user.id : 0];
+
         if (country !== undefined) {
             if (typeof country !== "string" || !country.trim()) {
                 return res.status(400).json({
@@ -335,7 +365,6 @@ app.get("/api/jobs", async function(req, res, next) {
             params.push(country.trim());
         }
 
-        // Filter by job title
         if (title !== undefined) {
             if (typeof title !== "string" || !title.trim()) {
                 return res.status(400).json({
@@ -348,7 +377,6 @@ app.get("/api/jobs", async function(req, res, next) {
             params.push(`%${title.trim()}%`);
         }
 
-        // Filter by minimum salary
         if (minSalary !== undefined) {
             const minimum = Number(minSalary);
 
@@ -363,7 +391,6 @@ app.get("/api/jobs", async function(req, res, next) {
             params.push(minimum);
         }
 
-        // Filter by maximum salary
         if (maxSalary !== undefined) {
             const maximum = Number(maxSalary);
 
@@ -387,10 +414,8 @@ app.get("/api/jobs", async function(req, res, next) {
             }
         }
 
-        // Add sorting
         sql += ` ORDER BY ${sortColumn} ${sortOrder.toUpperCase()}`;
 
-        // Add pagination
         if (page !== undefined || limit !== undefined) {
             const currentPage = Number(page ?? 1);
             const pageLimit = Number(limit ?? 10);
@@ -416,12 +441,16 @@ app.get("/api/jobs", async function(req, res, next) {
 
         const [rows] = await pool.query(sql, params);
 
-        res.json(rows);
+       res.json(
+    rows.map((row) => ({
+        ...row,
+        is_saved: Boolean(row.is_saved)
+    }))
+);
     } catch (error) {
         next(error);
     }
 });
-
 
 /**
  * Save a job for the authenticated user

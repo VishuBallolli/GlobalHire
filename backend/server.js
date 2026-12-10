@@ -414,39 +414,61 @@ let params = [req.user ? req.user.id : 0];
             }
         }
 
-        sql += ` ORDER BY ${sortColumn} ${sortOrder.toUpperCase()}`;
+const currentPage = Number(page ?? 1);
+const pageLimit = Number(limit ?? 10);
 
-        if (page !== undefined || limit !== undefined) {
-            const currentPage = Number(page ?? 1);
-            const pageLimit = Number(limit ?? 10);
+if (
+    !Number.isInteger(currentPage) ||
+    !Number.isInteger(pageLimit) ||
+    currentPage < 1 ||
+    pageLimit < 1 ||
+    pageLimit > 100
+) {
+    return res.status(400).json({
+        status: "error",
+        message: "Page and limit must be positive integers. Limit cannot exceed 100."
+    });
+}
 
-            if (
-                !Number.isInteger(currentPage) ||
-                !Number.isInteger(pageLimit) ||
-                currentPage < 1 ||
-                pageLimit < 1 ||
-                pageLimit > 100
-            ) {
-                return res.status(400).json({
-                    status: "error",
-                    message: "Page and limit must be positive integers. Limit cannot exceed 100."
-                });
-            }
+// Count total jobs matching the filters
+const countSql = sql.replace(
+    /SELECT[\s\S]*?FROM jobs/,
+    "SELECT COUNT(*) AS totalJobs FROM jobs"
+);
 
-            const offset = (currentPage - 1) * pageLimit;
+const countParams = params.slice(1);
 
-            sql += " LIMIT ? OFFSET ?";
-            params.push(pageLimit, offset);
-        }
+const [[countResult]] = await pool.query(countSql, countParams);
+
+const totalJobs = Number(countResult.totalJobs);
+
+
+const offset = (currentPage - 1) * pageLimit;
+
+sql += ` ORDER BY ${sortColumn} ${sortOrder.toUpperCase()}`;
+sql += " LIMIT ? OFFSET ?";
+
+params.push(pageLimit, offset);
 
         const [rows] = await pool.query(sql, params);
 
-       res.json(
-    rows.map((row) => ({
+     const totalPages = Math.ceil(totalJobs / pageLimit);
+
+res.json({
+    status: "success",
+    data: rows.map((row) => ({
         ...row,
         is_saved: Boolean(row.is_saved)
-    }))
-);
+    })),
+    pagination: {
+        currentPage,
+        limit: pageLimit,
+        totalJobs,
+        totalPages,
+        hasNextPage: currentPage < totalPages,
+        hasPreviousPage: currentPage > 1
+    }
+});
     } catch (error) {
         next(error);
     }

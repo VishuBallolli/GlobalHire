@@ -47,25 +47,43 @@ test("GET /api/health should return success", async () => {
     assert.equal(response.body.message, "GlobalHire API is running");
 });
 
-// Test 2: Get all jobs
+// Test 2: Get all jobs with default pagination
 test("GET /api/jobs should return a list of jobs", async () => {
     const response = await request(app).get("/api/jobs");
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
+    assert.equal(response.body.status, "success");
+    assert.ok(Array.isArray(response.body.data));
 
-    if (response.body.length > 0) {
-        assert.equal(typeof response.body[0].is_saved, "boolean");
-        assert.equal(response.body[0].is_saved, false);
+    assert.equal(response.body.pagination.currentPage, 1);
+    assert.equal(response.body.pagination.limit, 10);
+
+    assert.ok(response.body.data.length <= 10);
+
+    if (response.body.data.length > 0) {
+        assert.equal(typeof response.body.data[0].is_saved, "boolean");
+        assert.equal(response.body.data[0].is_saved, false);
     }
 });
+
 // Test 2.1: Get jobs with pagination
 test("GET /api/jobs should support pagination", async () => {
     const response = await request(app).get("/api/jobs?page=1&limit=5");
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
-    assert.ok(response.body.length <= 5);
+    assert.equal(response.body.status, "success");
+    assert.ok(Array.isArray(response.body.data));
+
+    assert.ok(response.body.data.length <= 5);
+
+    assert.equal(response.body.pagination.currentPage, 1);
+    assert.equal(response.body.pagination.limit, 5);
+    assert.ok(response.body.pagination.totalJobs >= response.body.data.length);
+    assert.equal(
+        response.body.pagination.totalPages,
+        Math.ceil(response.body.pagination.totalJobs / 5)
+    );
+    assert.equal(response.body.pagination.hasPreviousPage, false);
 });
 
 // Test 2.2: Reject an invalid page number
@@ -92,9 +110,9 @@ test("GET /api/jobs should sort jobs by title ascending", async () => {
     );
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
+    assert.ok(Array.isArray(response.body.data));
 
-    const titles = response.body.map(job => job.title);
+    const titles = response.body.data.map(job => job.title);
     const sortedTitles = [...titles].sort((a, b) =>
         a.localeCompare(b)
     );
@@ -109,9 +127,9 @@ test("GET /api/jobs should sort jobs by salary descending", async () => {
     );
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
+    assert.ok(Array.isArray(response.body.data));
 
-    const salaries = response.body
+    const salaries = response.body.data
         .map(job => job.salary)
         .filter(salary => salary !== null);
 
@@ -137,19 +155,27 @@ test("GET /api/jobs should support sorting with pagination", async () => {
     );
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
-    assert.ok(response.body.length <= 3);
-});
+    assert.ok(Array.isArray(response.body.data));
+    assert.ok(response.body.data.length <= 3);
 
+    const salaries = response.body.data
+        .map(job => job.salary)
+        .filter(salary => salary !== null);
+
+    const sortedSalaries = [...salaries].sort((a, b) => b - a);
+
+    assert.deepEqual(salaries, sortedSalaries);
+    assert.equal(response.body.pagination.limit, 3);
+});
 
 // Day 53 - Test 2.8: Filter jobs by country
 test("GET /api/jobs should filter jobs by country", async () => {
     const response = await request(app).get("/api/jobs?country=India");
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
+    assert.ok(Array.isArray(response.body.data));
 
-    for (const job of response.body) {
+    for (const job of response.body.data) {
         assert.equal(job.country, "India");
     }
 });
@@ -159,9 +185,9 @@ test("GET /api/jobs should filter jobs by title", async () => {
     const response = await request(app).get("/api/jobs?title=Developer");
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
+    assert.ok(Array.isArray(response.body.data));
 
-    for (const job of response.body) {
+    for (const job of response.body.data) {
         assert.ok(job.title.toLowerCase().includes("developer"));
     }
 });
@@ -171,9 +197,9 @@ test("GET /api/jobs should filter by minimum salary", async () => {
     const response = await request(app).get("/api/jobs?minSalary=30000");
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
+    assert.ok(Array.isArray(response.body.data));
 
-    for (const job of response.body) {
+    for (const job of response.body.data) {
         assert.ok(Number(job.salary) >= 30000);
     }
 });
@@ -193,20 +219,22 @@ test("GET /api/jobs should combine filtering, sorting and pagination", async () 
     );
 
     assert.equal(response.status, 200);
-    assert.ok(Array.isArray(response.body));
-    assert.ok(response.body.length <= 5);
+    assert.ok(Array.isArray(response.body.data));
+    assert.ok(response.body.data.length <= 5);
 
-    for (const job of response.body) {
+    for (const job of response.body.data) {
         assert.equal(job.country, "India");
     }
 
-    const salaries = response.body
+    const salaries = response.body.data
         .map(job => Number(job.salary))
         .filter(salary => !Number.isNaN(salary));
 
     const sortedSalaries = [...salaries].sort((a, b) => b - a);
 
     assert.deepEqual(salaries, sortedSalaries);
+
+    assert.equal(response.body.pagination.limit, 5);
 });
 
 
@@ -759,12 +787,13 @@ test("POST /api/jobs/:id/save should save a job", async () => {
 // Test 27.1: Saved job should have is_saved true
 test("GET /api/jobs should mark bookmarked jobs as saved", async () => {
     const response = await request(app)
-        .get("/api/jobs")
+        .get("/api/jobs?limit=100")
         .set("Authorization", `Bearer ${authToken}`);
 
     assert.equal(response.status, 200);
+    assert.equal(response.body.status, "success");
 
-    const savedJob = response.body.find(
+    const savedJob = response.body.data.find(
         (job) => job.id === bookmarkJobId
     );
 
@@ -775,12 +804,13 @@ test("GET /api/jobs should mark bookmarked jobs as saved", async () => {
 // Test 27.2: Unsaved jobs should remain false
 test("GET /api/jobs should mark other jobs as not saved", async () => {
     const response = await request(app)
-        .get("/api/jobs")
+        .get("/api/jobs?limit=100")
         .set("Authorization", `Bearer ${authToken}`);
 
     assert.equal(response.status, 200);
+    assert.equal(response.body.status, "success");
 
-    const otherJobs = response.body.filter(
+    const otherJobs = response.body.data.filter(
         (job) => job.id !== bookmarkJobId
     );
 

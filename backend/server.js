@@ -234,6 +234,7 @@ app.get("/", function(req, res) {
 });
 
 
+
 /**
  * @swagger
  * /api/jobs:
@@ -247,11 +248,14 @@ app.get("/", function(req, res) {
  *         name: page
  *         schema:
  *           type: integer
+ *           minimum: 1
  *         description: Page number
  *       - in: query
  *         name: limit
  *         schema:
  *           type: integer
+ *           minimum: 1
+ *           maximum: 100
  *         description: Number of jobs per page (maximum 100)
  *       - in: query
  *         name: sortBy
@@ -291,27 +295,59 @@ app.get("/", function(req, res) {
  *         content:
  *           application/json:
  *             schema:
- *               type: array
- *               items:
- *                 type: object
- *                 properties:
- *                   id:
- *                     type: integer
- *                     example: 1
- *                   title:
- *                     type: string
- *                     example: Backend Developer
- *                   country:
- *                     type: string
- *                     example: India
- *                   salary:
- *                     type: number
- *                     example: 50000
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: integer
+ *                         example: 1
+ *                       title:
+ *                         type: string
+ *                         example: Backend Developer
+ *                       country:
+ *                         type: string
+ *                         example: India
+ *                       salary:
+ *                         type: number
+ *                         nullable: true
+ *                         example: 50000
+ *                       is_saved:
+ *                         type: boolean
+ *                         example: false
+ *                 pagination:
+ *                   type: object
+ *                   properties:
+ *                     currentPage:
+ *                       type: integer
+ *                       example: 1
+ *                     limit:
+ *                       type: integer
+ *                       example: 10
+ *                     totalJobs:
+ *                       type: integer
+ *                       example: 7
+ *                     totalPages:
+ *                       type: integer
+ *                       example: 1
+ *                     hasNextPage:
+ *                       type: boolean
+ *                       example: false
+ *                     hasPreviousPage:
+ *                       type: boolean
+ *                       example: false
  *       400:
  *         description: Invalid query parameters
  *       500:
  *         description: Internal server error
  */
+
 
 
 app.get("/api/jobs", optionalAuthenticateToken, async function(req, res, next) {

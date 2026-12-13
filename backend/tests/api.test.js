@@ -38,6 +38,21 @@ before(async () => {
     assert.equal(users[0].role, "user");
 });
 
+// Day 62: Test malformed JSON error handling
+test("POST /api/auth/login should reject malformed JSON", async () => {
+    const response = await request(app)
+        .post("/api/auth/login")
+        .set("Content-Type", "application/json")
+        .send("{ invalid json");
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.status, "error");
+    assert.equal(
+        response.body.message,
+        "Invalid JSON request body"
+    );
+});
+
 // Test 1: Health API
 test("GET /api/health should return success", async () => {
     const response = await request(app).get("/api/health");

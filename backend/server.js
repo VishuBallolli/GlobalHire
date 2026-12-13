@@ -1574,6 +1574,7 @@ app.delete("/api/jobs/:id", authenticateToken, authorizeAdmin, async (req, res, 
     }
 });
 
+
 /**
  * Centralized error-handling middleware.
  */
@@ -1590,7 +1591,6 @@ app.use((err, req, res, next) => {
     console.error("Message:", err.message);
     console.error("Stack:", err.stack);
     console.error("Error code:", err.code);
-    console.error("Underlying errors:", err.errors);
     console.error("Request:", req.method, req.url);
     console.error("====================");
 
@@ -1598,11 +1598,21 @@ app.use((err, req, res, next) => {
         return next(err);
     }
 
-    return res.status(500).json({
+    const statusCode = err.statusCode || err.status;
+
+    const validStatusCode =
+        Number.isInteger(statusCode) &&
+        statusCode >= 400 &&
+        statusCode <= 599;
+
+    const finalStatusCode = validStatusCode ? statusCode : 500;
+
+    return res.status(finalStatusCode).json({
         status: "error",
         message: "An unexpected error occurred"
     });
 });
+
 
 if (require.main === module) {
     app.listen(PORT, function() {

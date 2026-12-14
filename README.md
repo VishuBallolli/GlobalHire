@@ -4,6 +4,8 @@ GlobalHire is a full-stack web application designed to connect job seekers with 
 
 The platform aims to help candidates discover international job opportunities and help employers find suitable talent through job matching.
 
+The project is also a practical software engineering learning journey focused on building, testing, securing, and maintaining a real-world application.
+
 ---
 
 ## Project Goals
@@ -13,6 +15,8 @@ The platform aims to help candidates discover international job opportunities an
 - Store application data using MySQL.
 - Build candidate and employer functionality.
 - Implement job matching using Python.
+- Implement secure authentication and authorization.
+- Improve API performance and reliability.
 - Learn professional software engineering practices.
 - Gradually introduce testing, Docker, CI/CD, cloud deployment, and AI-powered features.
 
@@ -21,13 +25,17 @@ The platform aims to help candidates discover international job opportunities an
 ## User Roles
 
 ### Candidate
+
 - Register and log in.
 - Create and manage a candidate profile.
 - Add skills and professional information.
 - Browse available jobs.
+- Search and filter job opportunities.
+- Save jobs for later.
 - Find relevant job opportunities.
 
 ### Employer
+
 - Register and log in.
 - Create and manage job listings.
 - View candidate information.
@@ -35,9 +43,31 @@ The platform aims to help candidates discover international job opportunities an
 
 ---
 
+## Key Features Implemented
+
+- REST API development using Node.js and Express.
+- MySQL/MariaDB database integration.
+- User registration and login.
+- JWT-based authentication.
+- Role-Based Access Control (RBAC).
+- Job listing and CRUD operations.
+- Job search and filtering.
+- Sorting and pagination.
+- Job bookmarking functionality.
+- User-specific saved job status.
+- Standardized API error handling.
+- Swagger/OpenAPI documentation.
+- Automated backend API testing.
+- Python job-matching service.
+
+Features are being developed and improved incrementally.
+
+---
+
 ## Technology Stack
 
 ### Frontend
+
 - HTML5
 - CSS3
 - Bootstrap
@@ -47,32 +77,51 @@ The platform aims to help candidates discover international job opportunities an
 - Next.js fundamentals (planned)
 
 ### Backend
+
 - Node.js
 - Express.js
 - REST APIs
+- JWT authentication
+- Role-Based Access Control
 - Python matching service
 
 ### Database
+
 - MySQL
 - MariaDB through XAMPP
 - SQL
 
+### Testing
+
+- Node.js built-in test runner
+- Supertest
+- pytest
+- Postman
+- Automated API tests
+
 ### Development Tools
+
 - Visual Studio Code
 - Git
 - GitHub
-- Postman
-- XAMPP
 - PowerShell
-- pytest
+- XAMPP
+
+### API Documentation
+
+- Swagger
+- OpenAPI
 
 ### Planned Tools and Technologies
+
 - Docker
+- Docker Compose
 - GitHub Actions
 - AWS fundamentals
 - PostgreSQL
 - Redis
-- Automated testing tools
+- Playwright
+- Vitest/Jest
 - AI API integration
 
 ---
@@ -86,6 +135,7 @@ GlobalHire/
 │   ├── routes/
 │   ├── controllers/
 │   ├── config/
+│   ├── tests/
 │   └── package.json
 │
 ├── frontend/
@@ -106,18 +156,158 @@ GlobalHire/
 
 ---
 
+## Backend API Endpoints
+
+The backend is developed using Node.js and Express.
+
+Base URL:
+
+```text
+http://localhost:3000
+```
+
+### Core API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Check backend health |
+| GET | `/api/jobs` | Retrieve job listings |
+| GET | `/api/jobs/:id` | Retrieve a job by ID |
+| POST | `/api/jobs` | Create a job |
+| PUT | `/api/jobs/:id` | Update a job |
+| DELETE | `/api/jobs/:id` | Delete a job |
+| GET | `/api/search` | Search job listings |
+
+### Authentication and security
+
+The backend includes registration, login, JWT authentication, protected routes, and role-based authorization.
+
+### Additional API capabilities
+
+- Job bookmarking.
+- User-specific saved job status.
+- Pagination.
+- Sorting and filtering.
+- Standardized error responses.
+- Swagger/OpenAPI documentation.
+
+Refer to the Swagger documentation in the running backend for the current API specifications.
+
+---
+
+## Running the Project Locally
+
+### Prerequisites
+
+- Node.js and npm.
+- MySQL/MariaDB.
+- XAMPP.
+- Python.
+- Git.
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/VishuBallolli/GlobalHire.git
+cd GlobalHire
+```
+
+### 2. Start MySQL
+
+- Open XAMPP Control Panel.
+- Start MySQL.
+- Verify the configured MySQL port.
+- Ensure the application database is available.
+
+### 3. Configure environment variables
+
+Create or configure the backend `.env` file using the environment variable names expected by the application.
+
+Example:
+
+```env
+PORT=3000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=your_database_name
+JWT_SECRET=your_secure_secret
+```
+
+Use your own local database credentials and a secure JWT secret. Never commit real credentials or secrets to GitHub.
+
+### 4. Install backend dependencies
+
+```powershell
+cd backend
+npm.cmd install
+```
+
+### 5. Start the backend
+
+```powershell
+npm.cmd start
+```
+
+The backend should run at:
+
+```text
+http://localhost:3000
+```
+
+### 6. Test the backend
+
+Use a browser or Postman:
+
+```text
+http://localhost:3000/api/health
+http://localhost:3000/api/jobs
+```
+
+### 7. Run automated backend tests
+
+From the backend directory:
+
+```powershell
+npm.cmd test
+```
+
+### 8. Run Python service tests
+
+From the project root, using the appropriate Python environment:
+
+```powershell
+python -m pytest python-service/tests -v
+```
+
+*Database-dependent tests require a working and correctly configured database.*
+
+---
+
 ## Development Progress
 
-This project is being developed incrementally through daily learning and implementation tasks.
+GlobalHire is being developed incrementally through daily learning, implementation, testing, and verification tasks.
 
 ### Completed Milestones
 
 - **Day 1–15:** Initial project setup and foundational development.
 - **Day 24–27:** Continued backend and database development.
-- **Day 36:** Python job-matching functionality and API tests.
-- **Day 37:** Database recovery investigation.
-- **Day 38:** Database recovery validation and backend integration.
-- **Day 39:** Node.js backend learning and API verification.
+- **Day 36:** Python matching functionality and API tests.
+- **Day 37–38:** Database recovery investigation, validation, and backend integration.
+- **Day 39–42:** Node.js backend learning, CRUD operations, API validation, and error handling.
+- **Day 43–47:** Automated backend testing and JWT authentication security.
+- **Day 49:** RBAC authorization testing.
+- **Day 57:** Job bookmarking functionality.
+- **Day 58:** User-specific saved status in job listings.
+- **Day 59:** Jobs API pagination.
+- **Day 60:** Swagger/OpenAPI documentation improvements.
+- **Day 61:** Automated Swagger documentation tests.
+- **Day 62:** Standardized backend error handling.
+- **Day 63:** MySQL recovery validation and backend test stabilization.
+
+---
+
+## Detailed Development History
 
 ### Day 36 – Python Matching and API Tests
 
@@ -125,11 +315,11 @@ This project is being developed incrementally through daily learning and impleme
 - Added Python matching functionality.
 - Added API-related tests.
 - Verified that the Python service had 11 passing pytest tests.
-- Committed and pushed the changes to GitHub.
+- Committed and pushed the implementation to GitHub.
 
 Latest Day 36 implementation commit:
 
-`f0c130c` – Add Python matching and API tests
+`f0c130c` – Add Python matching and API tests.
 
 ### Day 37 – Database Recovery Investigation
 
@@ -137,12 +327,7 @@ Investigated a MariaDB/InnoDB database issue affecting the GlobalHire applicatio
 
 **Problem identified:**
 
-Some GlobalHire tables appeared in the database, but queries failed with the following error:
-
-```text
-1932 (42S02): Table 'globalhire_db.jobs'
-doesn't exist in engine
-```
+Some GlobalHire tables appeared in the database, but queries failed with an InnoDB table error.
 
 **Recovery investigation performed:**
 
@@ -157,46 +342,38 @@ doesn't exist in engine
 
 ### Day 38 – Database Recovery and Backend Integration
 
-Successfully recovered and validated the GlobalHire database in a separate database environment.
+Successfully recovered and validated GlobalHire database records in a separate database environment.
 
 **Database recovery and validation:**
 
-- Recovered all five affected database tables.
+- Recovered five database tables.
 - Exported the recovered SQL data.
 - Imported the recovered data into an isolated validation database.
 - Verified 47 recovered records.
 - Checked primary keys and unique indexes.
-- Verified three foreign key relationships with `ON DELETE CASCADE`.
+- Verified foreign key relationships.
 - Performed cascade deletion tests inside transactions and rolled them back.
-- Created a separate recovered database named `globalhire_db_recovered`.
-- Imported and verified the recovered SQL data in the new database.
-- Confirmed that the original damaged `globalhire_db` database remained untouched.
-- Verified that the recovered database had five accessible InnoDB tables.
-- Checked foreign key relationships and orphan records.
+- Created a separate recovered database.
+- Verified the recovered SQL data.
+- Confirmed that the original damaged database remained untouched.
 
 **Backend integration:**
 
-- Updated the Node.js backend database configuration.
-- Updated the Python service database connection.
-- Configured application environment variables and rotated internal API keys.
-- Configured the JWT secret.
+- Updated Node.js backend database configuration.
+- Updated Python service database connection.
+- Configured application environment variables.
+- Configured JWT authentication.
 - Verified Node.js registration and login functionality.
 - Tested duplicate registration handling with HTTP 409.
 - Verified protected authentication using JWT.
 - Confirmed Python database connectivity.
 - Ran Python automated tests: **11 passed**.
 
-**GitHub update:**
-
 Latest Day 38 implementation commit:
 
-`d8634a5` – Fix Python database connection after recovery
-
-Successfully pushed the commit to the GitHub `main` branch.
+`d8634a5` – Fix Python database connection after recovery.
 
 ### Day 39 – Node.js Backend Learning and API Verification
-
-Focused on understanding the existing Node.js and Express backend and verifying application functionality.
 
 **Backend concepts studied:**
 
@@ -205,73 +382,332 @@ Focused on understanding the existing Node.js and Express backend and verifying 
 - Understood the purpose of `next()` in Express middleware.
 - Learned how MySQL connection pooling works using `mysql2/promise`.
 - Reviewed centralized error-handling middleware.
-- Practiced understanding HTTP status codes such as 200, 201, 400, 401, 404, 409, and 500.
+- Practiced HTTP status codes such as 200, 201, 400, 401, 404, 409, and 500.
 
 **Backend verification:**
 
 - Started the Node.js backend successfully.
-- Verified that the server was running at `http://localhost:3000`.
+- Verified the server at `http://localhost:3000`.
 - Tested the `GET /api/jobs` endpoint.
-- Successfully retrieved **7 job records** from the recovered database.
-- Confirmed that the Node.js backend could communicate with MySQL.
+- Retrieved seven job records.
+- Confirmed that Node.js communicated successfully with MySQL.
+
+### Day 40 – REST API and CRUD Fundamentals
+
+**Topics learned:**
+
+- REST API fundamentals.
+- HTTP methods: GET, POST, PUT, DELETE.
+- CRUD operations.
+- Express routes and MySQL responsibilities.
+- Request body validation.
+- HTTP status codes.
+- Parameterized SQL queries.
+
+**Practical implementation and testing:**
+
+- Inspected the existing Express POST `/api/jobs` route.
+- Understood salary and JSON request validation.
+- Verified the backend health endpoint.
+- Created a Python Developer job using POST `/api/jobs`.
+- Retrieved jobs using GET `/api/jobs`.
+- Retrieved the newly created job using GET `/api/jobs/10`.
+- Verified the saved record in phpMyAdmin.
+
+**Verified job record:**
+
+| Field | Value |
+|---|---|
+| Job ID | 10 |
+| Title | Python Developer |
+| Country | India |
+| Salary | 60000 |
+
+**Learning outcome:** Practiced the complete job-creation flow from an HTTP request through Express validation and MySQL insertion, followed by API and database verification.
+
+### Day 41 – PUT and DELETE API Testing
+
+**Topics learned:**
+
+- PUT and DELETE HTTP methods.
+- Updating existing database records.
+- Deleting database records.
+- HTTP status codes 200 and 404.
+- API testing using PowerShell.
+- Verifying database changes through GET requests.
+
+**Practical implementation and testing:**
+
+- Inspected the existing Express PUT `/api/jobs/:id` route.
+- Inspected the existing Express DELETE `/api/jobs/:id` route.
+- Updated Job ID 10 using PUT.
+- Changed the Python Developer salary from 60000 to 75000.
+- Verified the updated record using GET.
+- Deleted Job ID 10 using DELETE.
+- Verified that GET returned 404 Job Not Found afterward.
+
+**Learning outcome:** Practiced updating and deleting database records through Express REST APIs and verified the results using HTTP requests.
+
+### Day 42 – API Validation and Error Handling
+
+**Topics learned:**
+
+- API input validation.
+- Validating positive integer IDs.
+- HTTP status codes: 400, 404, and 500.
+- Centralized Express error-handling middleware.
+- Handling malformed JSON requests.
+- Database connection testing.
+
+**Practical implementation and testing:**
+
+- Inspected the `validateJobId()` function.
+- Reviewed POST and PUT job validation.
+- Reviewed centralized error-handling middleware.
+- Tested invalid job titles.
+- Tested negative and string salary values.
+- Tested invalid and zero job IDs.
+- Tested valid but non-existing job IDs.
+- Tested malformed JSON request bodies.
+- Verified the MySQL database connection using `test-db.js`.
+
+**Learning outcome:** Learned how to validate API inputs, handle invalid requests, return appropriate HTTP status codes, manage unexpected errors, and verify database connectivity.
+
+### Day 43 – Automated Backend API Testing
+
+**Topics learned:**
+
+- Automated testing with the Node.js built-in test runner.
+- HTTP endpoint testing using Supertest.
+- Testing API status codes and JSON responses.
+- Testing successful and unsuccessful API requests.
+- Managing MySQL connection pool cleanup during automated tests.
+
+**Practical implementation:**
+
+- Installed Supertest as a development dependency.
+- Exported the Express application for automated testing.
+- Created `backend/tests/api.test.js`.
+- Tested health, jobs, and individual job endpoints.
+- Tested invalid job IDs.
+- Tested non-existing job IDs.
+- Added MySQL connection pool cleanup after API tests.
+- Executed the backend test suite.
+
+**Verified results:** 6 passed, 0 failed.
+
+### Day 44 – Search API Testing
+
+**Completed tasks:**
+
+- Reviewed the existing `GET /api/search` endpoint.
+- Understood title and country search filters.
+- Added an automated search API test.
+- Verified that the search endpoint returns job listings.
+- Started MySQL and verified database connectivity.
+- Executed the complete backend test suite.
+
+**Verified results:** 7 passed, 0 failed.
+
+### Day 45 – Authentication API Testing
+
+**Completed tasks:**
+
+- Reviewed JWT authentication middleware.
+- Understood Bearer token validation.
+- Tested the protected `GET /api/auth/me` endpoint.
+- Verified that requests without authentication tokens return HTTP 401.
+- Verified that invalid JWT tokens return HTTP 401.
+- Tested login email validation.
+- Tested empty password validation.
+- Used Supertest and the Node.js built-in test runner.
+- Verified successful MySQL connectivity.
+
+**Verified results:** 11 passed, 0 failed.
+
+### Day 46 – Successful Login and JWT Profile Access Testing
+
+**Completed tasks:**
+
+- Added automated tests for successful user login.
+- Verified JWT token generation and response structure.
+- Verified Bearer token authentication.
+- Tested protected user profile access using a valid JWT.
+- Created a temporary test user through the registration API.
+- Added automatic cleanup of the temporary test user.
+
+**Verified results:**
+
+- Total tests: 13
+- Passed: 13
+- Failed: 0
+
+**Learning outcome:** Successfully tested the authentication flow: registration → login → JWT generation → protected profile access.
+
+### Day 47 – JWT Authentication Security Testing
+
+**Completed tasks:**
+
+- Added automated tests for expired JWT tokens.
+- Added automated tests for tampered JWT tokens.
+- Verified rejection of missing and invalid authentication tokens.
+- Verified successful login and JWT generation.
+- Verified protected user profile access using a valid JWT.
+- Executed the complete backend test suite using `npm.cmd test`.
+
+**Verified results:**
+
+| Test | Result |
+|---|---|
+| MySQL database connection | Passed |
+| Health and Jobs APIs | Passed |
+| Search API | Passed |
+| Missing JWT token | Passed |
+| Invalid JWT token | Passed |
+| Expired JWT token | Passed |
+| Tampered JWT token | Passed |
+| Successful login | Passed |
+| Authenticated user profile | Passed |
+| Total automated tests | 15 passed, 0 failed |
+
+**Learning outcome:** Learned how to test JWT authentication security and reject missing, invalid, expired, and tampered authentication tokens.
+
+### Day 49 – Role-Based Access Control Testing
+
+- Continued backend authorization development.
+- Tested role-based access restrictions.
+- Worked on candidate and administrator access behavior.
+- Verified authorization responses through automated tests.
+
+### Day 57 – Job Bookmarking Feature
+
+- Implemented job bookmarking functionality.
+- Added support for saving jobs.
+- Worked on user-specific saved job records.
+- Tested bookmarking behavior and database interactions.
+
+**Latest Day 57 commit:** `91535d5` – Add job bookmarking feature.
+
+### Day 58 – User-Specific Saved Job Status
+
+- Improved the jobs API with user-specific saved status.
+- Added optional JWT-based saved-job information.
+- Verified that authenticated users can identify jobs they have saved.
+- Tested saved status behavior.
+
+**Latest Day 58 commit:** `8cb9cb4` – Add saved status to job listings.
+
+### Day 59 – Jobs API Pagination
+
+- Implemented pagination for the jobs API.
+- Added support for retrieving job listings in pages.
+- Worked on pagination parameters and response behavior.
+- Tested the updated jobs API.
+
+**Latest Day 59 commit:** `16fdfa1` – Add pagination to jobs API.
+
+### Day 60 – Swagger/OpenAPI Documentation
+
+- Improved backend API documentation.
+- Worked with Swagger and OpenAPI specifications.
+- Documented jobs API behavior.
+- Improved API documentation for easier testing and understanding.
+
+**Latest Day 60 commit:** `3be5158` – Improve jobs API Swagger documentation.
+
+### Day 61 – Automated Swagger Documentation Tests
+
+- Added automated tests for Swagger/OpenAPI documentation.
+- Verified the API documentation specification.
+- Tested documentation-related behavior.
+- Executed the complete backend test suite.
+
+**Verified results:** 59 passed, 0 failed.
+
+**Latest Day 61 commit:** `c770171` – Add automated Swagger documentation tests.
+
+### Day 62 – Standardized API Error Handling
+
+- Improved centralized backend error handling.
+- Standardized API error responses.
+- Added safe handling for malformed JSON request bodies.
+- Verified appropriate HTTP status codes.
+- Ensured unexpected errors return safe messages rather than exposing internal details.
+- Tested the error-handling implementation.
+
+**Latest Day 62 commit:** `4f39a2a` – Add standardized API error handling.
+
+### Day 63 – MySQL Recovery Validation and Backend Test Stabilization
+
+Investigated and resolved the test-environment database problems affecting backend verification.
+
+**Database recovery and validation:**
+
+- Investigated MySQL/MariaDB InnoDB table issues.
+- Created and verified a full safety backup of the original database data directory.
+- Preserved the original database files.
+- Exported recovered SQL data.
+- Created a separate isolated validation database.
+- Imported and verified recovered records.
+- Validated the database schema required by the backend.
+- Verified the active backend database connection.
+- Created required test-environment database structures.
+- Confirmed that the original damaged database remained untouched.
+
+**Backend testing:**
+
+- Verified the active MySQL database connection.
+- Tested the backend against the isolated validation database.
+- Executed the complete automated backend test suite using `npm.cmd test`.
+- Verified authentication, authorization, jobs, search, pagination, bookmarking, Swagger documentation, and error handling.
+
+**Final verified backend test results:**
+
+<PRIVATE_PERSON> 
+
+| Result | Count |
+|---|---:|
+| Total tests | 63 |
+| Passed | 63 |
+| Failed | 0 |
+| Cancelled | 0 |
+| Skipped | 0 |
+
+**Learning outcome:** Learned how to investigate database recovery problems, preserve original data, validate recovered database structures, configure an isolated testing environment, and stabilize backend automated tests.
+
+**Status: Completed**
 
 ---
 
-## Backend API Endpoints
+## Current Project Status
 
-The backend is developed using Node.js and Express.
+**Project:** GlobalHire
 
-Base URL:
+**Current milestone:** Day 63 – MySQL Recovery Validation and Backend Test Stabilization
 
-```text
-http://localhost:3000
-```
+**Backend:** Node.js and Express
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/health` | Check backend health |
-| GET | `/api/jobs` | Retrieve job listings |
-| GET | `/api/jobs/1` | Retrieve a job by ID |
+**Matching service:** Python
 
-Additional endpoints will be documented as they are implemented and tested.
+**Database:** MySQL / MariaDB
 
----
+**Authentication:** JWT
 
-## Running the Project Locally
+**Authorization:** Role-Based Access Control (RBAC)
 
-### 1. Start MySQL
+**API Documentation:** Swagger / OpenAPI
 
-- Open XAMPP Control Panel.
-- Start MySQL.
-- Verify the configured MySQL port.
+**Automated Backend Tests:** 63 passed, 0 failed
 
-### 2. Start the Node.js Backend
+**Python Matching Service Tests:** 11 passed (last verified Day 36)
 
-Open PowerShell in the project directory:
+**Version Control:** Git and GitHub
 
-```powershell
-npm.cmd start --prefix backend
-```
+**Current branch:** `main`
 
-### 3. Test the Backend
+**Latest pushed implementation commit:** `4f39a2a`
 
-Open these URLs in a browser or test them using Postman:
-
-```text
-http://localhost:3000/api/health
-http://localhost:3000/api/jobs
-http://localhost:3000/api/jobs/1
-```
-
-### 4. Test the Python Service
-
-Run the Python service tests from the project directory using the appropriate Python environment:
-
-```powershell
-python -m pytest python-service/tests -v
-```
-
-*Database-dependent tests require a working and correctly configured database.*
+**Next milestone:** Day 64 – Database Query Performance and Indexing
 
 ---
 
@@ -297,23 +733,28 @@ The project follows a practical software development workflow:
 The following technologies and features will be introduced gradually.
 
 ### Frontend Development
+
 - Responsive UI.
 - TypeScript.
 - React.
 - Next.js fundamentals.
 - Accessibility.
+- Frontend performance.
 - Frontend testing.
 
 ### Backend Development
+
 - Authentication and authorization.
 - Secure password handling.
 - Sessions, cookies, and JWT.
 - OAuth/OIDC fundamentals.
 - Input validation.
-- API documentation using Swagger/OpenAPI.
+- API documentation.
 - Backend testing.
+- GraphQL awareness.
 
 ### Database Development
+
 - Advanced SQL.
 - PostgreSQL.
 - Database relationships.
@@ -321,8 +762,10 @@ The following technologies and features will be introduced gradually.
 - Transactions.
 - Database migrations.
 - Database optimization.
+- NoSQL fundamentals.
 
 ### Software Engineering
+
 - Data Structures and Algorithms.
 - Object-Oriented Programming.
 - SOLID principles.
@@ -331,8 +774,10 @@ The following technologies and features will be introduced gradually.
 - Debugging.
 - Code reviews.
 - Linux and networking fundamentals.
+- HTTP fundamentals.
 
 ### Testing
+
 - Unit testing.
 - Integration testing.
 - API testing.
@@ -341,15 +786,18 @@ The following technologies and features will be introduced gradually.
 - Playwright.
 
 ### DevOps and Cloud
+
 - Docker and Docker Compose.
 - GitHub Actions.
 - CI/CD pipelines.
 - AWS fundamentals.
 - Cloud deployment.
+- Environment and secrets management.
 - Logging and monitoring.
 - Application reliability.
 
 ### Advanced Backend Concepts
+
 - Redis caching.
 - Background jobs.
 - Message queues.
@@ -357,6 +805,7 @@ The following technologies and features will be introduced gradually.
 - Basic system design.
 
 ### AI Integration
+
 - AI API integration.
 - Structured AI outputs.
 - Embeddings.
@@ -364,6 +813,7 @@ The following technologies and features will be introduced gradually.
 - Retrieval-Augmented Generation (RAG).
 - AI evaluation.
 - Privacy and cost management.
+- Error handling.
 
 ---
 
@@ -374,7 +824,7 @@ After strengthening the foundations of GlobalHire, additional focused projects w
 - **MiniScale:** A distributed-systems learning project.
 - **Verity AI:** An AI-powered research assistant.
 
-These projects are planned future work, not completed features of GlobalHire.
+These are planned future projects, not completed features of GlobalHire.
 
 ---
 
@@ -390,6 +840,7 @@ The long-term learning plan also includes:
 - Practical project experience.
 - Internship applications.
 - International software engineering opportunities.
+- Understanding international hiring and visa requirements.
 
 ---
 
@@ -399,31 +850,6 @@ The long-term learning plan also includes:
 
 ---
 
-## Current Project Status
-
-**Project:** GlobalHire
-
-**Current milestone:** Day 49 – RBAC Authorization Testing
-
-**Latest verified backend test result:** 24 passed, 0 failed.
-
-**Backend:** Node.js and Express
-
-**Matching service:** Python
-
-**Database:** MySQL/MariaDB
-
-**Authentication:** JWT
-
-**Authorization:** Role-Based Access Control (RBAC)
-
-**Version control:** Git and GitHub
-
-**Latest pushed implementation commit:** `d45c49b`
-
-**Current priority:** Continue backend development, testing, security, and application improvements.
----
-
 ## Learning Philosophy
 
 GlobalHire is being developed as a practical learning project.
@@ -431,280 +857,5 @@ GlobalHire is being developed as a practical learning project.
 The goal is not simply to finish a project, but to understand how real-world software applications are designed, developed, tested, debugged, deployed, and maintained.
 
 New technologies and advanced features will be introduced progressively as the foundational concepts become stronger.
----
 
-## Day 40 - REST API and CRUD Fundamentals
-
-### Topics Learned
-- REST API fundamentals.
-- HTTP methods: GET, POST, PUT, DELETE.
-- CRUD operations: Create, Read, Update, Delete.
-- Express routes and MySQL responsibilities.
-- Request body validation.
-- HTTP status codes, including 201 Created and 400 Bad Request.
-- Parameterized SQL queries.
-
-### Practical Implementation and Testing
-- Inspected the existing Express POST `/api/jobs` route.
-- Understood salary validation and JSON request validation.
-- Verified the Node.js backend health endpoint.
-- Successfully created a Python Developer job using POST `/api/jobs`.
-- Retrieved all jobs using GET `/api/jobs`.
-- Retrieved the newly created job using GET `/api/jobs/10`.
-- Verified the saved record in phpMyAdmin.
-
-### Verified New Job Record
-
-| Field | Value |
-|---|---|
-| Job ID | 10 |
-| Title | Python Developer |
-| Country | India |
-| Salary | 60000 |
-
-### Database Verification
-- Database: `globalhire_db_recovered`
-- Table: `jobs`
-- New record successfully verified.
-
-### Learning Outcome
-Practiced the complete job-creation flow from an HTTP POST request through Express validation and MySQL insertion, followed by API and database verification.
-
-
----
-
-## Day 41 - PUT and DELETE API Testing
-
-### Topics Learned
-- PUT and DELETE HTTP methods.
-- Updating existing database records.
-- Deleting database records.
-- HTTP status codes: 200 OK and 404 Not Found.
-- API testing using PowerShell.
-- Verifying database changes through GET requests.
-
-### Practical Implementation and Testing
-- Inspected the existing Express PUT `/api/jobs/:id` route.
-- Inspected the existing Express DELETE `/api/jobs/:id` route.
-- Started the Node.js backend.
-- Successfully updated Job ID 10 using PUT.
-- Changed the Python Developer salary from 60000 to 75000.
-- Verified the updated record using GET.
-- Successfully deleted Job ID 10 using DELETE.
-- Verified that GET returned 404 Job Not Found after deletion.
-
-### Verified Results
-| Operation | Result |
-|---|---|
-| PUT /api/jobs/10 | Successful |
-| GET /api/jobs/10 | Updated record verified |
-| DELETE /api/jobs/10 | Successful |
-| GET /api/jobs/10 after deletion | 404 Not Found |
-
-### Learning Outcome
-Practiced updating and deleting database records through Express REST APIs and verified the results using HTTP requests.
-
-### Next Steps
-- Improve API testing.
-- Test invalid inputs and error responses.
-- Continue backend development.
-
----
-
-## Day 42 - API Validation and Error Handling
-
-### Topics Learned
-- API input validation.
-- Validating positive integer IDs.
-- HTTP status codes: 400 Bad Request, 404 Not Found, and 500 Internal Server Error.
-- Centralized Express error-handling middleware.
-- Handling malformed JSON requests.
-- Database connection testing.
-
-### Practical Implementation and Testing
-- Inspected the `validateJobId()` function.
-- Reviewed POST and PUT job validation.
-- Reviewed centralized Express error-handling middleware.
-- Started the Node.js backend and verified the health endpoint.
-- Tested invalid job titles.
-- Tested negative and string salary values.
-- Tested invalid and zero job IDs.
-- Tested a valid but non-existing job ID.
-- Tested malformed JSON request bodies.
-- Verified the MySQL database connection using `test-db.js`.
-
-### Verified Results
-| Test | Expected Result |
-|---|---|
-| Empty job title | 400 Bad Request |
-| Negative salary | 400 Bad Request |
-| String salary | 400 Bad Request |
-| Invalid job ID | 400 Bad Request |
-| Job ID 999999 | 404 Not Found |
-| Malformed JSON | 400 Bad Request |
-| Database connection | Successful |
-| Health endpoint | Successful |
-
-### Learning Outcome
-Learned how to validate API inputs, handle invalid requests, return appropriate HTTP status codes, manage unexpected errors, and verify backend database connectivity.
-
-### Next Steps
-- Set up automated backend API tests.
-- Continue improving backend reliability.
----
-
-## Day 43 - Automated Backend API Testing
-
-### Topics Learned
-- Automated testing with Node.js built-in test runner.
-- HTTP endpoint testing using Supertest.
-- Testing API response status codes and JSON responses.
-- Testing successful and unsuccessful API requests.
-- Managing MySQL connection pool cleanup during automated tests.
-
-### Practical Implementation and Testing
-- Installed Supertest as a development dependency.
-- Exported the Express application for automated testing.
-- Created `backend/tests/api.test.js`.
-- Tested the GET /api/health endpoint.
-- Tested the GET /api/jobs endpoint.
-- Tested retrieving a job using GET /api/jobs/:id.
-- Tested invalid job IDs and verified HTTP 400 responses.
-- Tested non-existing job IDs and verified HTTP 404 responses.
-- Added MySQL connection pool cleanup after API tests.
-- Executed the complete backend test suite using `npm.cmd test`.
-
-### Verified Results
-| Test | Result |
-|---|---|
-| MySQL database connection | Passed |
-| GET /api/health | Passed |
-| GET /api/jobs | Passed |
-| GET /api/jobs/1 | Passed |
-| Invalid job ID | 400 Bad Request |
-| Non-existing job ID | 404 Not Found |
-| Total automated tests | 6 Passed, 0 Failed |
-
-### Learning Outcome
-Learned how to write and execute automated backend tests, verify REST API responses, test validation and error handling, and manage database connections during testing.
-
-### Next Steps
-- Expand automated API test coverage.
-- Test search and authentication endpoints.
-- Continue improving backend reliability.
-
-## Day 44 – Search API Testing
-
-### Completed Tasks
-- Reviewed the existing GET /api/search endpoint.
-- Understood title and country search filters.
-- Added an automated test for GET /api/search.
-- Verified that the search endpoint returns a list of jobs.
-- Started MySQL and verified the database connection.
-- Executed the complete backend test suite using `npm.cmd test`.
-
-### Verified Results
-| Test | Result |
-|---|---|
-| MySQL database connection | Passed |
-| GET /api/health | Passed |
-| GET /api/jobs | Passed |
-| GET /api/jobs/1 | Passed |
-| Invalid job ID | 400 Bad Request |
-| Non-existing job ID | 404 Not Found |
-| GET /api/search | Passed |
-| Total automated tests | 7 Passed, 0 Failed |
-
-### Learning Outcome
-Learned how to test search API functionality using automated tests, understand database-dependent API failures, and verify successful MySQL connectivity.
-
-### Next Steps
-- Expand search API test coverage.
-- Test authentication endpoints.
-- Continue improving backend reliability.
-
-## Day 45 - Authentication API Testing
-
-### Completed Tasks
-- Reviewed the JWT authentication middleware.
-- Understood Bearer token validation.
-- Tested the protected GET /api/auth/me endpoint.
-- Verified that requests without authentication tokens return HTTP 401.
-- Verified that invalid JWT tokens return HTTP 401.
-- Tested login email validation.
-- Tested empty password validation.
-- Used Supertest and the Node.js built-in test runner.
-- Verified successful MySQL connectivity.
-
-### Verified Results
-| Test | Result |
-|---|---|
-| MySQL database connection | Passed |
-| GET /api/health | Passed |
-| GET /api/jobs | Passed |
-| GET /api/jobs/1 | Passed |
-| Invalid job ID | 400 Bad Request |
-| Missing job | 404 Not Found |
-| GET /api/search | Passed |
-| Missing authentication token | 401 Unauthorized |
-| Invalid authentication token | 401 Unauthorized |
-| Invalid login email | 400 Bad Request |
-| Empty login password | 400 Bad Request |
-| Total automated tests | 11 Passed, 0 Failed |
-
-### Learning Outcome
-Learned how JWT authentication middleware protects API endpoints, how Bearer tokens are validated, and how to test authentication failures and login input validation using automated API tests.
-
-### Next Steps
-- Test successful login.
-- Verify JWT-based profile access.
-- Expand authentication test coverage.
-- Continue improving backend security.
-
-## Day 46 – Successful Login and JWT Profile Access Testing
-
-### Completed
-- Added automated tests for successful user login.
-- Verified JWT token generation and response structure.
-- Verified Bearer token authentication.
-- Tested protected user profile access using a valid JWT.
-- Created a temporary test user through the registration API.
-- Added automatic cleanup of the temporary test user.
-
-### Test Results
-- Total tests: 13
-- Passed: 13
-- Failed: 0
-
-### Key Learning
-Successfully tested the complete authentication flow: registration → login → JWT generation → protected profile access.
-
-**Status: Completed**
-## Day 47 - JWT Authentication Security Testing
-
-### Completed
-- Added automated tests for expired JWT tokens.
-- Added automated tests for tampered JWT tokens.
-- Verified rejection of missing and invalid authentication tokens.
-- Verified successful login and JWT generation.
-- Verified protected user profile access using a valid JWT.
-- Executed the complete backend test suite using npm.cmd test.
-
-### Verified Results
-| Test | Result |
-|---|---|
-| MySQL database connection | Passed |
-| Health and Jobs APIs | Passed |
-| Search API | Passed |
-| Missing JWT token | Passed |
-| Invalid JWT token | Passed |
-| Expired JWT token | Passed |
-| Tampered JWT token | Passed |
-| Successful login | Passed |
-| Authenticated user profile | Passed |
-| Total automated tests | 15 Passed, 0 Failed |
-
-### Learning Outcome
-Learned how to test JWT authentication security and reject missing, invalid, expired, and tampered authentication tokens.
-
-**Status: Completed**
+The project distinguishes between implemented features, tested capabilities, and future learning goals. The objective is to build genuine practical engineering skills through consistent development and verification.

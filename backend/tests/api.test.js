@@ -9,7 +9,7 @@ const pool = require("../db");
 // Day 48: Temporary authentication test user
 const testUser = {
     name: "GlobalHire Day48 Tester",
-    email: "globalhire.day48.test@example.com",
+    email: `globalhire.day48.${Date.now()}@example.com`,
     password: "Day48TestPassword123",
     role: "admin"
 };

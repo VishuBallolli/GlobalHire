@@ -1,4 +1,4 @@
-# GlobalHire Ã¢â‚¬â€œ Global Job & Talent Matching Platform
+# GlobalHire ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Global Job & Talent Matching Platform
 
 GlobalHire is a full-stack web application designed to connect job seekers with employers across different countries.
 
@@ -130,26 +130,26 @@ Features are being developed and improved incrementally.
 
 ```text
 GlobalHire/
-Ã¢â€â€š
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ backend/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ routes/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ controllers/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ config/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ tests/
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ package.json
-Ã¢â€â€š
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ frontend/
-Ã¢â€â€š
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ python-service/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ app.py
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ tests/
-Ã¢â€â€š
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ database/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ globalhire_day12.sql
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ globalhire_matching.sql
-Ã¢â€â€š
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ README.md
-Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ .gitignore
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
+ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ backend/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ routes/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ controllers/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ config/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ tests/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬ÂÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ package.json
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
+ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ frontend/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
+ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ python-service/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ app.py
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬ÂÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ tests/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
+ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ database/
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ globalhire_day12.sql
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬ÂÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ globalhire_matching.sql
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
+ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ README.md
+ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬ÂÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ .gitignore
 ```
 
 *The folder structure may evolve as development continues.*
@@ -290,12 +290,12 @@ GlobalHire is being developed incrementally through daily learning, implementati
 
 ### Completed Milestones
 
-- **Day 1Ã¢â‚¬â€œ15:** Initial project setup and foundational development.
-- **Day 24Ã¢â‚¬â€œ27:** Continued backend and database development.
+- **Day 1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“15:** Initial project setup and foundational development.
+- **Day 24ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“27:** Continued backend and database development.
 - **Day 36:** Python matching functionality and API tests.
-- **Day 37Ã¢â‚¬â€œ38:** Database recovery investigation, validation, and backend integration.
-- **Day 39Ã¢â‚¬â€œ42:** Node.js backend learning, CRUD operations, API validation, and error handling.
-- **Day 43Ã¢â‚¬â€œ47:** Automated backend testing and JWT authentication security.
+- **Day 37ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“38:** Database recovery investigation, validation, and backend integration.
+- **Day 39ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“42:** Node.js backend learning, CRUD operations, API validation, and error handling.
+- **Day 43ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“47:** Automated backend testing and JWT authentication security.
 - **Day 49:** RBAC authorization testing.
 - **Day 57:** Job bookmarking functionality.
 - **Day 58:** User-specific saved status in job listings.
@@ -309,7 +309,7 @@ GlobalHire is being developed incrementally through daily learning, implementati
 
 ## Detailed Development History
 
-### Day 36 Ã¢â‚¬â€œ Python Matching and API Tests
+### Day 36 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Python Matching and API Tests
 
 - Continued development of the Python matching service.
 - Added Python matching functionality.
@@ -319,9 +319,9 @@ GlobalHire is being developed incrementally through daily learning, implementati
 
 Latest Day 36 implementation commit:
 
-`f0c130c` Ã¢â‚¬â€œ Add Python matching and API tests.
+`f0c130c` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add Python matching and API tests.
 
-### Day 37 Ã¢â‚¬â€œ Database Recovery Investigation
+### Day 37 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Database Recovery Investigation
 
 Investigated a MariaDB/InnoDB database issue affecting the GlobalHire application.
 
@@ -340,7 +340,7 @@ Some GlobalHire tables appeared in the database, but queries failed with an Inno
 - Investigated missing InnoDB table registrations.
 - Worked toward recovering the affected database tables.
 
-### Day 38 Ã¢â‚¬â€œ Database Recovery and Backend Integration
+### Day 38 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Database Recovery and Backend Integration
 
 Successfully recovered and validated GlobalHire database records in a separate database environment.
 
@@ -371,9 +371,9 @@ Successfully recovered and validated GlobalHire database records in a separate d
 
 Latest Day 38 implementation commit:
 
-`d8634a5` Ã¢â‚¬â€œ Fix Python database connection after recovery.
+`d8634a5` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Fix Python database connection after recovery.
 
-### Day 39 Ã¢â‚¬â€œ Node.js Backend Learning and API Verification
+### Day 39 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Node.js Backend Learning and API Verification
 
 **Backend concepts studied:**
 
@@ -392,7 +392,7 @@ Latest Day 38 implementation commit:
 - Retrieved seven job records.
 - Confirmed that Node.js communicated successfully with MySQL.
 
-### Day 40 Ã¢â‚¬â€œ REST API and CRUD Fundamentals
+### Day 40 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ REST API and CRUD Fundamentals
 
 **Topics learned:**
 
@@ -425,7 +425,7 @@ Latest Day 38 implementation commit:
 
 **Learning outcome:** Practiced the complete job-creation flow from an HTTP request through Express validation and MySQL insertion, followed by API and database verification.
 
-### Day 41 Ã¢â‚¬â€œ PUT and DELETE API Testing
+### Day 41 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ PUT and DELETE API Testing
 
 **Topics learned:**
 
@@ -448,7 +448,7 @@ Latest Day 38 implementation commit:
 
 **Learning outcome:** Practiced updating and deleting database records through Express REST APIs and verified the results using HTTP requests.
 
-### Day 42 Ã¢â‚¬â€œ API Validation and Error Handling
+### Day 42 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ API Validation and Error Handling
 
 **Topics learned:**
 
@@ -473,7 +473,7 @@ Latest Day 38 implementation commit:
 
 **Learning outcome:** Learned how to validate API inputs, handle invalid requests, return appropriate HTTP status codes, manage unexpected errors, and verify database connectivity.
 
-### Day 43 Ã¢â‚¬â€œ Automated Backend API Testing
+### Day 43 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Automated Backend API Testing
 
 **Topics learned:**
 
@@ -496,7 +496,7 @@ Latest Day 38 implementation commit:
 
 **Verified results:** 6 passed, 0 failed.
 
-### Day 44 Ã¢â‚¬â€œ Search API Testing
+### Day 44 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Search API Testing
 
 **Completed tasks:**
 
@@ -509,7 +509,7 @@ Latest Day 38 implementation commit:
 
 **Verified results:** 7 passed, 0 failed.
 
-### Day 45 Ã¢â‚¬â€œ Authentication API Testing
+### Day 45 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Authentication API Testing
 
 **Completed tasks:**
 
@@ -525,7 +525,7 @@ Latest Day 38 implementation commit:
 
 **Verified results:** 11 passed, 0 failed.
 
-### Day 46 Ã¢â‚¬â€œ Successful Login and JWT Profile Access Testing
+### Day 46 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Successful Login and JWT Profile Access Testing
 
 **Completed tasks:**
 
@@ -542,9 +542,9 @@ Latest Day 38 implementation commit:
 - Passed: 13
 - Failed: 0
 
-**Learning outcome:** Successfully tested the authentication flow: registration Ã¢â€ â€™ login Ã¢â€ â€™ JWT generation Ã¢â€ â€™ protected profile access.
+**Learning outcome:** Successfully tested the authentication flow: registration ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ login ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ JWT generation ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ protected profile access.
 
-### Day 47 Ã¢â‚¬â€œ JWT Authentication Security Testing
+### Day 47 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ JWT Authentication Security Testing
 
 **Completed tasks:**
 
@@ -572,50 +572,50 @@ Latest Day 38 implementation commit:
 
 **Learning outcome:** Learned how to test JWT authentication security and reject missing, invalid, expired, and tampered authentication tokens.
 
-### Day 49 Ã¢â‚¬â€œ Role-Based Access Control Testing
+### Day 49 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Role-Based Access Control Testing
 
 - Continued backend authorization development.
 - Tested role-based access restrictions.
 - Worked on candidate and administrator access behavior.
 - Verified authorization responses through automated tests.
 
-### Day 57 Ã¢â‚¬â€œ Job Bookmarking Feature
+### Day 57 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Job Bookmarking Feature
 
 - Implemented job bookmarking functionality.
 - Added support for saving jobs.
 - Worked on user-specific saved job records.
 - Tested bookmarking behavior and database interactions.
 
-**Latest Day 57 commit:** `91535d5` Ã¢â‚¬â€œ Add job bookmarking feature.
+**Latest Day 57 commit:** `91535d5` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add job bookmarking feature.
 
-### Day 58 Ã¢â‚¬â€œ User-Specific Saved Job Status
+### Day 58 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ User-Specific Saved Job Status
 
 - Improved the jobs API with user-specific saved status.
 - Added optional JWT-based saved-job information.
 - Verified that authenticated users can identify jobs they have saved.
 - Tested saved status behavior.
 
-**Latest Day 58 commit:** `8cb9cb4` Ã¢â‚¬â€œ Add saved status to job listings.
+**Latest Day 58 commit:** `8cb9cb4` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add saved status to job listings.
 
-### Day 59 Ã¢â‚¬â€œ Jobs API Pagination
+### Day 59 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Jobs API Pagination
 
 - Implemented pagination for the jobs API.
 - Added support for retrieving job listings in pages.
 - Worked on pagination parameters and response behavior.
 - Tested the updated jobs API.
 
-**Latest Day 59 commit:** `16fdfa1` Ã¢â‚¬â€œ Add pagination to jobs API.
+**Latest Day 59 commit:** `16fdfa1` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add pagination to jobs API.
 
-### Day 60 Ã¢â‚¬â€œ Swagger/OpenAPI Documentation
+### Day 60 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Swagger/OpenAPI Documentation
 
 - Improved backend API documentation.
 - Worked with Swagger and OpenAPI specifications.
 - Documented jobs API behavior.
 - Improved API documentation for easier testing and understanding.
 
-**Latest Day 60 commit:** `3be5158` Ã¢â‚¬â€œ Improve jobs API Swagger documentation.
+**Latest Day 60 commit:** `3be5158` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Improve jobs API Swagger documentation.
 
-### Day 61 Ã¢â‚¬â€œ Automated Swagger Documentation Tests
+### Day 61 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Automated Swagger Documentation Tests
 
 - Added automated tests for Swagger/OpenAPI documentation.
 - Verified the API documentation specification.
@@ -624,9 +624,9 @@ Latest Day 38 implementation commit:
 
 **Verified results:** 59 passed, 0 failed.
 
-**Latest Day 61 commit:** `c770171` Ã¢â‚¬â€œ Add automated Swagger documentation tests.
+**Latest Day 61 commit:** `c770171` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add automated Swagger documentation tests.
 
-### Day 62 Ã¢â‚¬â€œ Standardized API Error Handling
+### Day 62 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Standardized API Error Handling
 
 - Improved centralized backend error handling.
 - Standardized API error responses.
@@ -635,9 +635,9 @@ Latest Day 38 implementation commit:
 - Ensured unexpected errors return safe messages rather than exposing internal details.
 - Tested the error-handling implementation.
 
-**Latest Day 62 commit:** `4f39a2a` Ã¢â‚¬â€œ Add standardized API error handling.
+**Latest Day 62 commit:** `4f39a2a` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add standardized API error handling.
 
-### Day 63 Ã¢â‚¬â€œ MySQL Recovery Validation and Backend Test Stabilization
+### Day 63 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ MySQL Recovery Validation and Backend Test Stabilization
 
 Investigated and resolved the test-environment database problems affecting backend verification.
 
@@ -727,11 +727,57 @@ Both queries returned six rows. These were single-run measurements on a small ta
 **Status: Learning session completed**
 
 ---
-## Current Project Status
+### Day 66 - Reliable Database Index Benchmarking
 
+**Benchmark environment:**
+- Created a separate database named `globalhire_benchmark_day66`.
+- Created a `benchmark_jobs` table.
+- Generated and verified 50,000 sample job records.
+- Kept all experiments separate from the actual GlobalHire project database.
+
+**Country index experiment:**
+- Measured the country-filter query five times before indexing.
+- Created `idx_benchmark_country` on `country`.
+- Used `EXPLAIN` to compare query execution plans.
+- Observed a change from `ALL` to `ref`.
+- Estimated rows examined changed from 50,096 to 17,998.
+- Verified that 10,000 records matched the country filter.
+
+**Company index experiment:**
+- Inspected the execution plan before creating an index.
+- Created `idx_benchmark_company` on `company`.
+- Observed a change from `ALL` to `ref`.
+- Estimated rows examined changed from 50,096 to 500.
+- Verified that 500 records matched the company filter.
+
+**Repeated country-query timing experiment:**
+
+| Run | Before index | After index |
+|---|---:|---:|
+| 1 | 0.0012 s | 0.0019 s |
+| 2 | 0.0013 s | 0.0014 s |
+| 3 | 0.0017 s | 0.0012 s |
+| 4 | 0.0010 s | 0.0017 s |
+| 5 | 0.0010 s | 0.0016 s |
+| **Average** | **0.00124 s** | **0.00156 s** |
+
+These very small phpMyAdmin timing measurements are noisy and do not establish that the index made the query slower. The execution plan changed, but reliable performance conclusions require more controlled benchmarking.
+
+**Learning outcomes:**
+- Practiced database index creation and verification.
+- Understood `ALL`, `ref`, `possible_keys`, and `key`.
+- Learned about index selectivity and query execution plans.
+- Compared full table scans with indexed lookups.
+- Understood index storage and write-operation trade-offs.
+- Learned why indexes do not guarantee faster execution for every query.
+
+**Status: Learning session completed**
+
+---
+## Current Project Status
 **Project:** GlobalHire
 
-**Current milestone:** Day 65 - Measure Index Performance
+**Current milestone:** Day 66 - Reliable Database Index Benchmarking
 
 **Backend:** Node.js and Express
 
@@ -749,7 +795,7 @@ Both queries returned six rows. These were single-run measurements on a small ta
 
 **Python Matching Service Tests:** 11 passed (last verified Day 36)
 
-**Database Learning:** Indexes, EXPLAIN, query plans, and index performance experiments
+**Database Learning:** Indexing, EXPLAIN, query plans, selectivity, and repeated benchmarking
 
 **Version Control:** Git and GitHub
 
@@ -757,7 +803,7 @@ Both queries returned six rows. These were single-run measurements on a small ta
 
 **Latest pushed implementation commit:** `7c55b74`
 
-**Next milestone:** Continue database performance benchmarking with a separate test dataset.
+**Next milestone:** Day 67 - Database Query Optimization and Composite Indexes
 
 ---
 ## Development Workflow
@@ -895,7 +941,7 @@ The long-term learning plan also includes:
 
 ## GitHub Repository
 
-[GlobalHire Ã¢â‚¬â€œ GitHub Repository](https://github.com/VishuBallolli/GlobalHire)
+[GlobalHire ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ GitHub Repository](https://github.com/VishuBallolli/GlobalHire)
 
 ---
 

@@ -1,4 +1,4 @@
-# GlobalHire ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Global Job & Talent Matching Platform
+# GlobalHire ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Global Job & Talent Matching Platform
 
 GlobalHire is a full-stack web application designed to connect job seekers with employers across different countries.
 
@@ -130,26 +130,26 @@ Features are being developed and improved incrementally.
 
 ```text
 GlobalHire/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
-ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ backend/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ routes/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ controllers/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ config/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ tests/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬ÂÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ package.json
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
-ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ frontend/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
-ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ python-service/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ app.py
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬ÂÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ tests/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
-ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ database/
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ globalhire_day12.sql
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡   ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬ÂÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ globalhire_matching.sql
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬Å¡
-ÃƒÂ¢Ã¢â‚¬ÂÃ…â€œÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ README.md
-ÃƒÂ¢Ã¢â‚¬ÂÃ¢â‚¬ÂÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ .gitignore
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ backend/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ routes/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ controllers/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ config/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ tests/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ package.json
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ frontend/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ python-service/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ app.py
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ tests/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ database/
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ globalhire_day12.sql
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ globalhire_matching.sql
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ README.md
+ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ .gitignore
 ```
 
 *The folder structure may evolve as development continues.*
@@ -290,12 +290,12 @@ GlobalHire is being developed incrementally through daily learning, implementati
 
 ### Completed Milestones
 
-- **Day 1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“15:** Initial project setup and foundational development.
-- **Day 24ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“27:** Continued backend and database development.
+- **Day 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ15:** Initial project setup and foundational development.
+- **Day 24ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ27:** Continued backend and database development.
 - **Day 36:** Python matching functionality and API tests.
-- **Day 37ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“38:** Database recovery investigation, validation, and backend integration.
-- **Day 39ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“42:** Node.js backend learning, CRUD operations, API validation, and error handling.
-- **Day 43ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“47:** Automated backend testing and JWT authentication security.
+- **Day 37ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ38:** Database recovery investigation, validation, and backend integration.
+- **Day 39ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ42:** Node.js backend learning, CRUD operations, API validation, and error handling.
+- **Day 43ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ47:** Automated backend testing and JWT authentication security.
 - **Day 49:** RBAC authorization testing.
 - **Day 57:** Job bookmarking functionality.
 - **Day 58:** User-specific saved status in job listings.
@@ -309,7 +309,7 @@ GlobalHire is being developed incrementally through daily learning, implementati
 
 ## Detailed Development History
 
-### Day 36 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Python Matching and API Tests
+### Day 36 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Python Matching and API Tests
 
 - Continued development of the Python matching service.
 - Added Python matching functionality.
@@ -319,9 +319,9 @@ GlobalHire is being developed incrementally through daily learning, implementati
 
 Latest Day 36 implementation commit:
 
-`f0c130c` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add Python matching and API tests.
+`f0c130c` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Add Python matching and API tests.
 
-### Day 37 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Database Recovery Investigation
+### Day 37 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Database Recovery Investigation
 
 Investigated a MariaDB/InnoDB database issue affecting the GlobalHire application.
 
@@ -340,7 +340,7 @@ Some GlobalHire tables appeared in the database, but queries failed with an Inno
 - Investigated missing InnoDB table registrations.
 - Worked toward recovering the affected database tables.
 
-### Day 38 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Database Recovery and Backend Integration
+### Day 38 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Database Recovery and Backend Integration
 
 Successfully recovered and validated GlobalHire database records in a separate database environment.
 
@@ -371,9 +371,9 @@ Successfully recovered and validated GlobalHire database records in a separate d
 
 Latest Day 38 implementation commit:
 
-`d8634a5` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Fix Python database connection after recovery.
+`d8634a5` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Fix Python database connection after recovery.
 
-### Day 39 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Node.js Backend Learning and API Verification
+### Day 39 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Node.js Backend Learning and API Verification
 
 **Backend concepts studied:**
 
@@ -392,7 +392,7 @@ Latest Day 38 implementation commit:
 - Retrieved seven job records.
 - Confirmed that Node.js communicated successfully with MySQL.
 
-### Day 40 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ REST API and CRUD Fundamentals
+### Day 40 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ REST API and CRUD Fundamentals
 
 **Topics learned:**
 
@@ -425,7 +425,7 @@ Latest Day 38 implementation commit:
 
 **Learning outcome:** Practiced the complete job-creation flow from an HTTP request through Express validation and MySQL insertion, followed by API and database verification.
 
-### Day 41 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ PUT and DELETE API Testing
+### Day 41 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ PUT and DELETE API Testing
 
 **Topics learned:**
 
@@ -448,7 +448,7 @@ Latest Day 38 implementation commit:
 
 **Learning outcome:** Practiced updating and deleting database records through Express REST APIs and verified the results using HTTP requests.
 
-### Day 42 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ API Validation and Error Handling
+### Day 42 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ API Validation and Error Handling
 
 **Topics learned:**
 
@@ -473,7 +473,7 @@ Latest Day 38 implementation commit:
 
 **Learning outcome:** Learned how to validate API inputs, handle invalid requests, return appropriate HTTP status codes, manage unexpected errors, and verify database connectivity.
 
-### Day 43 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Automated Backend API Testing
+### Day 43 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Automated Backend API Testing
 
 **Topics learned:**
 
@@ -496,7 +496,7 @@ Latest Day 38 implementation commit:
 
 **Verified results:** 6 passed, 0 failed.
 
-### Day 44 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Search API Testing
+### Day 44 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Search API Testing
 
 **Completed tasks:**
 
@@ -509,7 +509,7 @@ Latest Day 38 implementation commit:
 
 **Verified results:** 7 passed, 0 failed.
 
-### Day 45 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Authentication API Testing
+### Day 45 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Authentication API Testing
 
 **Completed tasks:**
 
@@ -525,7 +525,7 @@ Latest Day 38 implementation commit:
 
 **Verified results:** 11 passed, 0 failed.
 
-### Day 46 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Successful Login and JWT Profile Access Testing
+### Day 46 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Successful Login and JWT Profile Access Testing
 
 **Completed tasks:**
 
@@ -542,9 +542,9 @@ Latest Day 38 implementation commit:
 - Passed: 13
 - Failed: 0
 
-**Learning outcome:** Successfully tested the authentication flow: registration ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ login ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ JWT generation ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ protected profile access.
+**Learning outcome:** Successfully tested the authentication flow: registration ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ login ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ JWT generation ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ protected profile access.
 
-### Day 47 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ JWT Authentication Security Testing
+### Day 47 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ JWT Authentication Security Testing
 
 **Completed tasks:**
 
@@ -572,50 +572,50 @@ Latest Day 38 implementation commit:
 
 **Learning outcome:** Learned how to test JWT authentication security and reject missing, invalid, expired, and tampered authentication tokens.
 
-### Day 49 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Role-Based Access Control Testing
+### Day 49 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Role-Based Access Control Testing
 
 - Continued backend authorization development.
 - Tested role-based access restrictions.
 - Worked on candidate and administrator access behavior.
 - Verified authorization responses through automated tests.
 
-### Day 57 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Job Bookmarking Feature
+### Day 57 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Job Bookmarking Feature
 
 - Implemented job bookmarking functionality.
 - Added support for saving jobs.
 - Worked on user-specific saved job records.
 - Tested bookmarking behavior and database interactions.
 
-**Latest Day 57 commit:** `91535d5` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add job bookmarking feature.
+**Latest Day 57 commit:** `91535d5` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Add job bookmarking feature.
 
-### Day 58 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ User-Specific Saved Job Status
+### Day 58 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ User-Specific Saved Job Status
 
 - Improved the jobs API with user-specific saved status.
 - Added optional JWT-based saved-job information.
 - Verified that authenticated users can identify jobs they have saved.
 - Tested saved status behavior.
 
-**Latest Day 58 commit:** `8cb9cb4` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add saved status to job listings.
+**Latest Day 58 commit:** `8cb9cb4` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Add saved status to job listings.
 
-### Day 59 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Jobs API Pagination
+### Day 59 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Jobs API Pagination
 
 - Implemented pagination for the jobs API.
 - Added support for retrieving job listings in pages.
 - Worked on pagination parameters and response behavior.
 - Tested the updated jobs API.
 
-**Latest Day 59 commit:** `16fdfa1` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add pagination to jobs API.
+**Latest Day 59 commit:** `16fdfa1` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Add pagination to jobs API.
 
-### Day 60 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Swagger/OpenAPI Documentation
+### Day 60 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Swagger/OpenAPI Documentation
 
 - Improved backend API documentation.
 - Worked with Swagger and OpenAPI specifications.
 - Documented jobs API behavior.
 - Improved API documentation for easier testing and understanding.
 
-**Latest Day 60 commit:** `3be5158` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Improve jobs API Swagger documentation.
+**Latest Day 60 commit:** `3be5158` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Improve jobs API Swagger documentation.
 
-### Day 61 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Automated Swagger Documentation Tests
+### Day 61 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Automated Swagger Documentation Tests
 
 - Added automated tests for Swagger/OpenAPI documentation.
 - Verified the API documentation specification.
@@ -624,9 +624,9 @@ Latest Day 38 implementation commit:
 
 **Verified results:** 59 passed, 0 failed.
 
-**Latest Day 61 commit:** `c770171` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add automated Swagger documentation tests.
+**Latest Day 61 commit:** `c770171` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Add automated Swagger documentation tests.
 
-### Day 62 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Standardized API Error Handling
+### Day 62 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Standardized API Error Handling
 
 - Improved centralized backend error handling.
 - Standardized API error responses.
@@ -635,9 +635,9 @@ Latest Day 38 implementation commit:
 - Ensured unexpected errors return safe messages rather than exposing internal details.
 - Tested the error-handling implementation.
 
-**Latest Day 62 commit:** `4f39a2a` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Add standardized API error handling.
+**Latest Day 62 commit:** `4f39a2a` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Add standardized API error handling.
 
-### Day 63 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ MySQL Recovery Validation and Backend Test Stabilization
+### Day 63 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ MySQL Recovery Validation and Backend Test Stabilization
 
 Investigated and resolved the test-environment database problems affecting backend verification.
 
@@ -774,10 +774,53 @@ These very small phpMyAdmin timing measurements are noisy and do not establish t
 **Status: Learning session completed**
 
 ---
+### Day 67 - Database Query Optimization and Composite Indexes
+
+**Benchmark environment:**
+- Continued using the separate `globalhire_benchmark_day66` database.
+- Used the existing `benchmark_jobs` table containing 50,000 sample records.
+- Kept all experiments separate from the actual GlobalHire project database.
+
+**Composite index experiment:**
+- Inspected existing single-column indexes on `country` and `company`.
+- Created a composite index named `idx_country_company` on `(country, company)`.
+- Verified the index column order using `SHOW INDEX`.
+- Learned the leftmost-prefix rule and why composite index column order matters.
+
+**Execution plan comparison:**
+- Used `EXPLAIN` to inspect the normal query execution plan.
+- Normal plan used `index_merge` with `idx_benchmark_company` and `idx_country_company`.
+- Tested a forced composite-index plan using `FORCE INDEX`.
+- Forced plan used `ref` with both indexed columns.
+- Normal plan estimated 189 rows; forced plan estimated 500 rows.
+- Verified that both queries returned the same 500 matching records.
+
+**Repeated query timing experiment:**
+
+| Measurement | Normal query | Forced composite index |
+|---|---:|---:|
+| Number of runs | 7 | 5 |
+| Median time | 0.0018 s | 0.0011 s |
+| Matching records | 500 | 500 |
+
+These small phpMyAdmin timing measurements are affected by caching and measurement variability. They do not prove that forcing an index is always faster. The optimizer should normally choose the execution plan based on estimated cost and available statistics.
+
+**Learning outcomes:**
+- Understood composite indexes and column order.
+- Practiced the leftmost-prefix rule.
+- Compared single-column and composite indexes.
+- Used `EXPLAIN` to understand `index_merge` and `ref` access types.
+- Practiced `FORCE INDEX` for controlled testing.
+- Compared repeated query timings using medians.
+- Learned why MySQL's query optimizer should normally choose the index.
+
+**Status: Learning session completed**
+
+---
 ## Current Project Status
 **Project:** GlobalHire
 
-**Current milestone:** Day 66 - Reliable Database Index Benchmarking
+**Current milestone:** Day 67 - Database Query Optimization and Composite Indexes
 
 **Backend:** Node.js and Express
 
@@ -795,7 +838,7 @@ These very small phpMyAdmin timing measurements are noisy and do not establish t
 
 **Python Matching Service Tests:** 11 passed (last verified Day 36)
 
-**Database Learning:** Indexing, EXPLAIN, query plans, selectivity, and repeated benchmarking
+**Database Learning:** Single-column and composite indexes, EXPLAIN, query optimization, and benchmarking
 
 **Version Control:** Git and GitHub
 
@@ -803,7 +846,7 @@ These very small phpMyAdmin timing measurements are noisy and do not establish t
 
 **Latest pushed implementation commit:** `7c55b74`
 
-**Next milestone:** Day 67 - Database Query Optimization and Composite Indexes
+**Next milestone:** Day 68 - Advanced Query Optimization and Index Design
 
 ---
 ## Development Workflow
@@ -941,7 +984,7 @@ The long-term learning plan also includes:
 
 ## GitHub Repository
 
-[GlobalHire ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ GitHub Repository](https://github.com/VishuBallolli/GlobalHire)
+[GlobalHire ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ GitHub Repository](https://github.com/VishuBallolli/GlobalHire)
 
 ---
 

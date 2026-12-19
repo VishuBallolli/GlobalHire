@@ -817,10 +817,47 @@ These small phpMyAdmin timing measurements are affected by caching and measureme
 **Status: Learning session completed**
 
 ---
+### Day 68 - MySQL EXPLAIN and Query Execution Plans
+
+**Execution plan fundamentals:**
+- Practiced EXPLAIN to inspect MySQL/MariaDB query execution plans.
+- Compared full table scans (ALL), index scans, range scans, ref, const, and eq_ref access types.
+- Inspected possible_keys, key, rows, and Extra columns.
+- Understood why an optimizer may choose a table scan even when an index exists.
+
+**Index and sorting experiments:**
+- Compared normal sorting with index-assisted sorting using ORDER BY.
+- Practiced FORCE INDEX for controlled experiments.
+- Investigated Using filesort and understood that it does not necessarily mean disk-based sorting.
+- Practiced covering index queries and identified Using index.
+- Examined how SELECT * and selecting specific columns can affect execution plans.
+- Studied LIMIT with filtering and sorting.
+
+**Actual execution analysis:**
+- Compared EXPLAIN estimates with actual execution statistics using ANALYZE.
+- Observed estimated rows of 5 and actual r_rows of 3.
+- Compared filtered and r_filtered values.
+
+**JOIN execution plans:**
+- Inspected indexes on jobs, users, and saved_jobs.
+- Verified the actual database schema before constructing JOIN queries.
+- Practiced a three-table JOIN involving saved_jobs, users, and jobs.
+- Observed ALL for saved_jobs and eq_ref lookups using the PRIMARY indexes of users and jobs.
+
+**Learning outcomes:**
+- Learned to read and interpret execution plans.
+- Understood index selection, covering indexes, and sorting operations.
+- Compared estimated and actual execution statistics.
+- Practiced analyzing multi-table JOIN execution plans.
+- Learned that indexes and optimizer decisions must be evaluated using realistic data and execution measurements.
+
+**Status: Learning session completed**
+
+---
 ## Current Project Status
 **Project:** GlobalHire
 
-**Current milestone:** Day 67 - Database Query Optimization and Composite Indexes
+**Current milestone:** Day 68 - MySQL EXPLAIN and Query Execution Plans
 
 **Backend:** Node.js and Express
 
@@ -846,7 +883,7 @@ These small phpMyAdmin timing measurements are affected by caching and measureme
 
 **Latest pushed implementation commit:** `7c55b74`
 
-**Next milestone:** Day 68 - Advanced Query Optimization and Index Design
+**Next milestone:** Day 69 - Advanced Database Query Optimization
 
 ---
 ## Development Workflow

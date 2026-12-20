@@ -304,6 +304,12 @@ GlobalHire is being developed incrementally through daily learning, implementati
 - **Day 61:** Automated Swagger documentation tests.
 - **Day 62:** Standardized backend error handling.
 - **Day 63:** MySQL recovery validation and backend test stabilization.
+- **Day 64:** Database indexing and backend test stability.
+- **Day 65:** Measuring database index performance.
+- **Day 66:** Reliable database index benchmarking.
+- **Day 67:** Database query optimization and composite indexes.
+- **Day 68:** MySQL EXPLAIN and query execution plans.
+- **Day 69:** Advanced query optimization, ANALYZE, covering indexes, and composite-index behavior.
 
 ---
 
@@ -854,10 +860,45 @@ These small phpMyAdmin timing measurements are affected by caching and measureme
 **Status: Learning session completed**
 
 ---
+### Day 69 - Advanced Database Query Optimization
+
+**Benchmark environment:**
+- Used the separate `globalhire_benchmark_day66` database.
+- Analyzed a benchmark table containing 50,000 records.
+- Preserved the existing indexes and database structure.
+
+**Query optimization experiments:**
+- Analyzed country-based filtering and data distribution.
+- Compared `index_merge` and `ref` access types.
+- Investigated single-column and composite-index selection.
+- Used `FORCE INDEX` for controlled experiments.
+
+**Actual execution analysis:**
+- Used `ANALYZE` to compare estimated rows with actual execution statistics.
+- Observed 189 estimated rows and 500 actual rows with the normal index-merge plan.
+- Observed 500 estimated rows and 500 actual rows with the forced composite-index plan.
+- Verified both approaches returned the same 500 matching records.
+
+**Covering and composite indexes:**
+- Identified covering-index access using `Using index`.
+- Compared covering and non-covering queries.
+- Practiced the leftmost-prefix rule for composite indexes.
+- Investigated how composite-index column order affects index selection.
+
+**Learning outcomes:**
+- Understood index-merge execution plans.
+- Learned to compare optimizer estimates with actual execution statistics.
+- Understood covering-index behavior.
+- Practiced composite-index analysis.
+- Learned that execution plans and row estimates alone do not establish which query is faster.
+
+**Status: Learning session completed**
+
+---
 ## Current Project Status
 **Project:** GlobalHire
 
-**Current milestone:** Day 68 - MySQL EXPLAIN and Query Execution Plans
+**Current milestone:** Day 69 - Advanced Database Query Optimization
 
 **Backend:** Node.js and Express
 
@@ -883,7 +924,7 @@ These small phpMyAdmin timing measurements are affected by caching and measureme
 
 **Latest pushed implementation commit:** `7c55b74`
 
-**Next milestone:** Day 69 - Advanced Database Query Optimization
+**Next milestone:** Continue practical database performance optimization and benchmarking.
 
 ---
 ## Development Workflow
